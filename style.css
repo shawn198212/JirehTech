@@ -215,7 +215,7 @@ header:hover {
 
     backdrop-filter: blur(5px);
     border-color: #3b82f6;
-    
+
 }
 
 .slider-container {
@@ -377,6 +377,101 @@ header:hover {
     border: 1px solid rgba(59, 130, 246, 0.3);
     overflow: hidden;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --- Founder Signature Area --- */
+.founder-signature {
+    margin-top: 40px;
+    padding-top: 20px;
+    position: relative;
+}
+
+.sig-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sig-graphic {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #3b82f6;
+}
+
+.sig-graphic i {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+/* Animated Signature Line */
+.sig-line {
+    height: 1px;
+    width: 150px;
+    background: linear-gradient(90deg, #3b82f6 0%, transparent 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Shimmering highlight on the line */
+.sig-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    animation: sig-shimmer 3s infinite;
+}
+
+/* Meta Data Styling */
+.sig-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sig-motto {
+    font-size: 0.9rem;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+.sig-auth-code {
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    color: #64748b; /* Muted slate color */
+    letter-spacing: 2px;
+}
+
+/* --- Animations --- */
+@keyframes sig-shimmer {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+}
+
+/* Mobile Tweak */
+@media (max-width: 475px) {
+    .sig-line {
+        width: 100px;
+    }
+    .sig-motto {
+        font-size: 0.8rem;
+    }
+}
+
+
+
+@media (max-width:475px) {
+    .about-hero-card {
+        padding: 35px;
+    }
 }
 
 .card-glass-effect {
@@ -554,6 +649,91 @@ header:hover {
 }
 
 
+/* --- Global Mobile Scaling --- */
+@media (max-width: 475px) {
+    .ultra-title {
+        font-size: 2.2rem; /* Scaled down from 3.5rem */
+        line-height: 1.1;
+    }
+
+    .lead-text {
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    /* Scaling the entire animation container so it fits small screens */
+    .rotating-nexus {
+        width: 300px; /* Base size for small phones */
+        height: 300px;
+        margin: 0 auto;
+    }
+
+    /* Adjusting the path for icons to stay within bounds */
+    .orbit-icon {
+        width: 50px; 
+        height: 50px;
+        font-size: 1rem;
+        offset-path: circle(140px) !important; /* Tightens the orbit */
+    }
+
+    .nexus-core {
+        width: 60px;
+        height: 60px;
+        font-size: 1.4rem;
+    }
+}
+
+/* --- Specific Fix for iPhone SE / Small Devices (320px - 375px) --- */
+@media (max-width: 375px) {
+    .about-hero-card {
+        padding: 25px; /* Maximum space saving */
+        border-radius: 25px;
+    }
+
+    .ultra-title {
+        font-size: 1.8rem;
+    }
+
+    .rotating-nexus {
+        width: 260px;
+        height: 260px;
+    }
+
+    .orbit-icon {
+        width: 40px;
+        height: 40px;
+        offset-path: circle(120px) !important;
+    }
+}
+
+/* --- Tiny Device Optimization (320px) --- */
+@media (max-width: 320px) {
+    .cyber-tag {
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+    }
+
+    .rotating-nexus {
+        transform: scale(0.9); /* Final shrink to prevent horizontal scroll */
+        margin-top: -20px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .about-grid-master {
+        grid-template-columns: 1fr;
+        gap: 40px; /* Reduced gap for mobile */
+    }
+
+    .about-visual-hub {
+        min-height: 350px; /* Ensures space for the orbiting icons */
+        padding: 20px 0;
+        overflow: visible; /* Allows icons to orbit outside the parent if needed */
+    }
+}
+
+
 
 
 /* Services */
@@ -689,6 +869,7 @@ header:hover {
     .section-title {
         font-size: 2.2rem;
     }
+
     .section-subtitle {
         font-size: 0.8rem;
         letter-spacing: 2px;
@@ -732,7 +913,8 @@ header:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: #0f172a; /* Match your background color */
+    background: #0f172a;
+    /* Match your background color */
 }
 
 /* Red-Cyan Glitch Shift */
@@ -787,31 +969,69 @@ header:hover {
 
 /* --- Animations --- */
 @keyframes glitch-anim {
-    0% { clip: rect(10px, 9999px, 30px, 0); }
-    20% { clip: rect(60px, 9999px, 70px, 0); }
-    100% { clip: rect(40px, 9999px, 50px, 0); }
+    0% {
+        clip: rect(10px, 9999px, 30px, 0);
+    }
+
+    20% {
+        clip: rect(60px, 9999px, 70px, 0);
+    }
+
+    100% {
+        clip: rect(40px, 9999px, 50px, 0);
+    }
 }
 
 @keyframes glitch-anim2 {
-    0% { clip: rect(80px, 9999px, 90px, 0); }
-    100% { clip: rect(10px, 9999px, 20px, 0); }
+    0% {
+        clip: rect(80px, 9999px, 90px, 0);
+    }
+
+    100% {
+        clip: rect(10px, 9999px, 20px, 0);
+    }
 }
 
 @keyframes scan-width {
-    0%, 100% { width: 50px; opacity: 0.5; }
-    50% { width: 250px; opacity: 1; }
+
+    0%,
+    100% {
+        width: 50px;
+        opacity: 0.5;
+    }
+
+    50% {
+        width: 250px;
+        opacity: 1;
+    }
 }
 
 @keyframes pulse {
-    0% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.5); opacity: 0.5; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-    .hub-title { font-size: 2rem; }
-    .hub-subtitle { font-size: 0.9rem; }
+    .hub-title {
+        font-size: 1.5rem;
+    }
+
+    .hub-subtitle {
+        font-size: 0.9rem;
+    }
 }
 
 /* --- The JS-SEZ Core Piece --- */
@@ -1148,7 +1368,7 @@ header:hover {
     margin: 0;
 }
 
-.contact-details li, 
+.contact-details li,
 .contact-link {
     display: flex;
     /* align-items: center; */
@@ -1171,7 +1391,8 @@ header:hover {
     justify-content: center;
     color: #3b82f6;
     font-size: 1.2rem;
-    flex-shrink: 0; /* Prevents icon from shrinking on small screens */
+    flex-shrink: 0;
+    /* Prevents icon from shrinking on small screens */
     transition: all 0.3s ease;
 }
 
@@ -1240,7 +1461,8 @@ header:hover {
 }
 
 .form-row .form-group {
-    flex: 1; /* Makes inputs equal width */
+    flex: 1;
+    /* Makes inputs equal width */
 }
 
 /* --- Style for the new Select Dropdown --- */
@@ -1253,7 +1475,8 @@ header:hover {
     color: #fff;
     font-size: 1rem;
     cursor: pointer;
-    appearance: none; /* Removes default browser arrow */
+    appearance: none;
+    /* Removes default browser arrow */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233b82f6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 15px center;
@@ -1285,7 +1508,7 @@ header:hover {
 
 
 
- 
+
 /* Mobile */
 @media (max-width: 480px) {
     .logo-main {
@@ -1391,8 +1614,10 @@ header:hover {
 .footer-col h4::after {
     content: '';
     position: absolute;
-    left: 0; bottom: -8px;
-    width: 30px; height: 2px;
+    left: 0;
+    bottom: -8px;
+    width: 30px;
+    height: 2px;
     background: #3b82f6;
 }
 
@@ -1423,7 +1648,8 @@ header:hover {
 }
 
 .social-links a {
-    width: 40px; height: 40px;
+    width: 40px;
+    height: 40px;
     background: rgba(255, 255, 255, 0.05);
     display: flex;
     align-items: center;
