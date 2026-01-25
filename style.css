@@ -337,6 +337,16 @@ header:hover {
     box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
 }
 
+@media (max-width:475px) {
+    .hero-content a.btn-primary {
+
+        padding: 8px 30px !important;
+
+
+    }
+
+}
+
 /* About Text */
 
 
@@ -422,7 +432,7 @@ header:hover {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
     animation: sig-shimmer 3s infinite;
 }
 
@@ -445,15 +455,24 @@ header:hover {
 .sig-auth-code {
     font-family: 'Courier New', monospace;
     font-size: 0.65rem;
-    color: #64748b; /* Muted slate color */
+    color: #64748b;
+    /* Muted slate color */
     letter-spacing: 2px;
 }
 
 /* --- Animations --- */
 @keyframes sig-shimmer {
-    0% { left: -100%; }
-    50% { left: 100%; }
-    100% { left: 100%; }
+    0% {
+        left: -100%;
+    }
+
+    50% {
+        left: 100%;
+    }
+
+    100% {
+        left: 100%;
+    }
 }
 
 /* Mobile Tweak */
@@ -461,6 +480,7 @@ header:hover {
     .sig-line {
         width: 100px;
     }
+
     .sig-motto {
         font-size: 0.8rem;
     }
@@ -652,7 +672,8 @@ header:hover {
 /* --- Global Mobile Scaling --- */
 @media (max-width: 475px) {
     .ultra-title {
-        font-size: 2.2rem; /* Scaled down from 3.5rem */
+        font-size: 2.2rem;
+        /* Scaled down from 3.5rem */
         line-height: 1.1;
     }
 
@@ -664,17 +685,19 @@ header:hover {
 
     /* Scaling the entire animation container so it fits small screens */
     .rotating-nexus {
-        width: 300px; /* Base size for small phones */
+        width: 300px;
+        /* Base size for small phones */
         height: 300px;
         margin: 0 auto;
     }
 
     /* Adjusting the path for icons to stay within bounds */
     .orbit-icon {
-        width: 50px; 
+        width: 50px;
         height: 50px;
         font-size: 1rem;
-        offset-path: circle(140px) !important; /* Tightens the orbit */
+        offset-path: circle(140px) !important;
+        /* Tightens the orbit */
     }
 
     .nexus-core {
@@ -687,7 +710,8 @@ header:hover {
 /* --- Specific Fix for iPhone SE / Small Devices (320px - 375px) --- */
 @media (max-width: 375px) {
     .about-hero-card {
-        padding: 25px; /* Maximum space saving */
+        padding: 25px;
+        /* Maximum space saving */
         border-radius: 25px;
     }
 
@@ -715,7 +739,8 @@ header:hover {
     }
 
     .rotating-nexus {
-        transform: scale(0.9); /* Final shrink to prevent horizontal scroll */
+        transform: scale(0.9);
+        /* Final shrink to prevent horizontal scroll */
         margin-top: -20px;
     }
 }
@@ -723,13 +748,16 @@ header:hover {
 @media (max-width: 1080px) {
     .about-grid-master {
         grid-template-columns: 1fr;
-        gap: 40px; /* Reduced gap for mobile */
+        gap: 40px;
+        /* Reduced gap for mobile */
     }
 
     .about-visual-hub {
-        min-height: 350px; /* Ensures space for the orbiting icons */
+        min-height: 350px;
+        /* Ensures space for the orbiting icons */
         padding: 20px 0;
-        overflow: visible; /* Allows icons to orbit outside the parent if needed */
+        overflow: visible;
+        /* Allows icons to orbit outside the parent if needed */
     }
 }
 
@@ -1090,7 +1118,7 @@ header:hover {
     gap: 30px;
     margin: 30px 0 50px 0px;
 
-    
+
 }
 
 .stat span {
@@ -1175,6 +1203,26 @@ header:hover {
 
     .hub-core h3 {
         font-size: 2.2rem;
+    }
+}
+
+@media (max-width:475px) {
+    .hub-core {
+        padding: 35px !important;
+    }
+
+    .core-stats {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .node-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .node-text {
+        text-align: center;
     }
 }
 
@@ -1558,7 +1606,7 @@ header:hover {
         line-height: 45px;
     }
 
-    .btn-primary{
+    .btn-primary {
         margin-top: 0px !important;
     }
 
