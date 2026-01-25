@@ -1,3 +1,31 @@
+
+window.addEventListener('load', () => {
+        // Shifting from 'Initializing Experience' to brand-specific terminology
+        setTimeout(() => {
+            const loader = document.getElementById('loadingScreen');
+            loader.classList.add('hidden');
+        }, 1200); // 1.2 seconds feels premium and deliberate
+    });
+
+
+    // active link 
+
+    // --- ACTIVE LINK DETECTION ---
+document.addEventListener('DOMContentLoaded', () => {
+    const currentPath = window.location.pathname.split("/").pop();
+    const navLinksList = document.querySelectorAll('.nav-links a');
+
+    navLinksList.forEach(link => {
+        const linkPath = link.getAttribute('href');
+        
+        // If current path matches href, or if path is empty (homepage)
+        if (currentPath === linkPath || (currentPath === "" && linkPath === "index.html")) {
+            link.classList.add('active');
+        }
+    });
+});
+
+
 // --- 1. PARTICLE NETWORK BACKGROUND ---
 const canvas = document.getElementById('canvas1');
 const ctx = canvas.getContext('2d');
