@@ -141,9 +141,10 @@ ul {
     text-transform: uppercase;
 }
 
+
 .logo-reg {
     font-size: 0.65rem;
-    color: #94a3b8;
+    color: #25d366;
     font-weight: 400;
     margin-top: 2px;
 }
@@ -328,6 +329,22 @@ ul {
 
 
 /* --- UI Components & Theme --- */
+
+@media (max-width:475px) {
+    #home .container {
+        padding: 0px 0px;
+    }
+
+    #home .btn-modern {
+
+        padding: 14px;
+    }
+
+    #home .btn-modern {
+        font-size: 0.8rem;
+    }
+}
+
 
 .gradient-text {
     background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
@@ -2661,6 +2678,19 @@ section#contact {
 }
 
 /* --- Mobile Alignment --- */
+
+@media (max-width: 600px) {
+    .footer-brand-wrapper {
+        justify-content: center;
+    }
+
+    .footer-logo {
+        font-size: 1.4rem;
+    }
+
+}
+
+
 @media (max-width: 768px) {
     .footer-brand-wrapper {
         align-items: center;
@@ -2841,9 +2871,25 @@ section#contact {
 
 /* Mobile Center Alignment */
 @media (max-width: 600px) {
+
+    .location-box {
+    align-items: center;
+}
+
     .loc-item {
         justify-content: center;
-        text-align: left;
+        /* text-align: center; */
+        flex-direction: column;
+    }
+
+
+    .loc-content,.loc-icon {
+        margin: auto;
+    }
+
+    .node-status{
+
+        width: fit-content;
     }
 }
 
