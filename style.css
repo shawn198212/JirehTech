@@ -2277,6 +2277,12 @@ section#contact {
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+.map-mini-frame iframe{
+    margin-bottom: -7px;
+}
+
+
+
 /* --- Responsive Adaptability --- */
 @media (max-width: 1024px) {
     .contact-grid {
