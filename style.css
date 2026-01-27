@@ -1114,8 +1114,18 @@ header:hover {
 
 }
 
+@media (max-width:600px) {
+    img.main-about-img {
+   width: 100% !important;
+    height: auto !important;
+    
+}
+}
+
 img.main-about-img {
-    width: 100%;
+    height: 600px;
+    width: 450px;
+    object-fit: cover;
 }
 
 .scan-line {
