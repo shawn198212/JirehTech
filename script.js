@@ -1,23 +1,23 @@
 
 window.addEventListener('load', () => {
-        // Shifting from 'Initializing Experience' to brand-specific terminology
-        setTimeout(() => {
-            const loader = document.getElementById('loadingScreen');
-            loader.classList.add('hidden');
-        }, 1200); // 1.2 seconds feels premium and deliberate
-    });
+    // Shifting from 'Initializing Experience' to brand-specific terminology
+    setTimeout(() => {
+        const loader = document.getElementById('loadingScreen');
+        loader.classList.add('hidden');
+    }, 1200); // 1.2 seconds feels premium and deliberate
+});
 
 
-    // active link 
+// active link 
 
-    // --- ACTIVE LINK DETECTION ---
+// --- ACTIVE LINK DETECTION ---
 document.addEventListener('DOMContentLoaded', () => {
     const currentPath = window.location.pathname.split("/").pop();
     const navLinksList = document.querySelectorAll('.nav-links a');
 
     navLinksList.forEach(link => {
         const linkPath = link.getAttribute('href');
-        
+
         // If current path matches href, or if path is empty (homepage)
         if (currentPath === linkPath || (currentPath === "" && linkPath === "index.html")) {
             link.classList.add('active');
@@ -112,6 +112,76 @@ function init() {
     }
 }
 
+
+
+
+// About Us Slider Logic
+
+{
+    const aboutSlides = document.querySelectorAll('.about-image-block .image-frame');
+    const aboutNextBtn = document.querySelector('.about-image-block .next');
+    const aboutPrevBtn = document.querySelector('.about-image-block .prev');
+    const sliderContainer = document.querySelector('.about-image-block'); // For hover detection
+
+    let aboutCurrentIndex = 0;
+    let autoSlideInterval;
+
+    function updateAboutSlider(index) {
+        aboutSlides.forEach(slide => slide.classList.remove('active'));
+        if (aboutSlides[index]) {
+            aboutSlides[index].classList.add('active');
+        }
+    }
+
+    function nextSlide() {
+        aboutCurrentIndex = (aboutCurrentIndex + 1) % aboutSlides.length;
+        updateAboutSlider(aboutCurrentIndex);
+    }
+
+    function prevSlide() {
+        aboutCurrentIndex = (aboutCurrentIndex - 1 + aboutSlides.length) % aboutSlides.length;
+        updateAboutSlider(aboutCurrentIndex);
+    }
+
+    // --- Auto-Slide Logic ---
+    function startAutoSlide() {
+        // Change slide every 5000ms (5 seconds)
+        autoSlideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+    }
+
+    // Event Listeners
+    if (aboutNextBtn && aboutPrevBtn) {
+        aboutNextBtn.addEventListener('click', () => {
+            stopAutoSlide(); // Stop timer when user clicks
+            nextSlide();
+            startAutoSlide(); // Restart timer
+        });
+
+        aboutPrevBtn.addEventListener('click', () => {
+            stopAutoSlide();
+            prevSlide();
+            startAutoSlide();
+        });
+    }
+
+    // Pause on Hover
+    if (sliderContainer) {
+        sliderContainer.addEventListener('mouseenter', stopAutoSlide);
+        sliderContainer.addEventListener('mouseleave', startAutoSlide);
+    }
+
+    // Initialize
+    startAutoSlide();
+}
+
+
+
+
+
 // Connect Particles with Lines
 function connect() {
     let opacityValue = 1;
@@ -184,15 +254,15 @@ function updateSlider() {
     slides.forEach(slide => {
         slide.classList.remove('active');
         // This ensures the zoom restarts on every transition
-        if(!slide.classList.contains('active')) {
+        if (!slide.classList.contains('active')) {
             slide.style.transition = 'none';
             slide.offsetHeight; // trigger reflow
             slide.style.transition = '';
         }
     });
-    
+
     slides[currentSlide].classList.add('active');
-    
+
     const dots = document.querySelectorAll('.dot');
     dots.forEach(dot => dot.classList.remove('active'));
     if (dots[currentSlide]) dots[currentSlide].classList.add('active');

@@ -1111,13 +1111,56 @@ header:hover {
     border-radius: 24px;
     overflow: hidden;
     box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+    transition: opacity 0.8s ease-in-out; /* Smooth fade effect */
 
 }
+
+.slider-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.slider-wrapper {
+    position: relative;
+    height: 600px; /* Adjust based on your image height */
+}
+
+.image-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    visibility: hidden;
+}
+
+.image-frame.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Style the buttons to match your tech aesthetic */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px solid #00f2ff; /* Cyber blue */
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
 
 @media (max-width:600px) {
     img.main-about-img {
    width: 100% !important;
-    height: auto !important;
+   height: 600px;
     
 }
 }
