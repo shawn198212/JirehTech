@@ -117,14 +117,12 @@ function init() {
 
 // About Us Slider Logic
 
+// About Us Slider Logic
 {
     const aboutSlides = document.querySelectorAll('.about-image-block .image-frame');
     const aboutNextBtn = document.querySelector('.about-image-block .next');
     const aboutPrevBtn = document.querySelector('.about-image-block .prev');
-    const sliderContainer = document.querySelector('.about-image-block'); // For hover detection
-
     let aboutCurrentIndex = 0;
-    let autoSlideInterval;
 
     function updateAboutSlider(index) {
         aboutSlides.forEach(slide => slide.classList.remove('active'));
@@ -133,51 +131,18 @@ function init() {
         }
     }
 
-    function nextSlide() {
-        aboutCurrentIndex = (aboutCurrentIndex + 1) % aboutSlides.length;
-        updateAboutSlider(aboutCurrentIndex);
-    }
-
-    function prevSlide() {
-        aboutCurrentIndex = (aboutCurrentIndex - 1 + aboutSlides.length) % aboutSlides.length;
-        updateAboutSlider(aboutCurrentIndex);
-    }
-
-    // --- Auto-Slide Logic ---
-    function startAutoSlide() {
-        // Change slide every 5000ms (5 seconds)
-        autoSlideInterval = setInterval(nextSlide, 5000);
-    }
-
-    function stopAutoSlide() {
-        clearInterval(autoSlideInterval);
-    }
-
-    // Event Listeners
     if (aboutNextBtn && aboutPrevBtn) {
         aboutNextBtn.addEventListener('click', () => {
-            stopAutoSlide(); // Stop timer when user clicks
-            nextSlide();
-            startAutoSlide(); // Restart timer
+            aboutCurrentIndex = (aboutCurrentIndex + 1) % aboutSlides.length;
+            updateAboutSlider(aboutCurrentIndex);
         });
 
         aboutPrevBtn.addEventListener('click', () => {
-            stopAutoSlide();
-            prevSlide();
-            startAutoSlide();
+            aboutCurrentIndex = (aboutCurrentIndex - 1 + aboutSlides.length) % aboutSlides.length;
+            updateAboutSlider(aboutCurrentIndex);
         });
     }
-
-    // Pause on Hover
-    if (sliderContainer) {
-        sliderContainer.addEventListener('mouseenter', stopAutoSlide);
-        sliderContainer.addEventListener('mouseleave', startAutoSlide);
-    }
-
-    // Initialize
-    startAutoSlide();
 }
-
 
 
 
