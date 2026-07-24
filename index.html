@@ -1,19 +1,400 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHAN JIREH ENTERPRISE | Network & Security Solutions</title>
-    <link rel="stylesheet" href="style.css?v=1.2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>SHAN JIREH ENTERPRISE | Cloud & Security Consultancy</title>
+    <link rel="stylesheet" href="style.css?v=1.9">
     <!-- <script src="https://cdn.tailwindcss.com"></script> -->
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ---------- FULLY RESPONSIVE ENHANCEMENTS ---------- */
+        /* Mobile-first fixes + SEO premium CTAs + top section / footer proportion */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #0b0f1a;
+            color: #fff;
+        }
+
+        .zoom-wrapper {
+            flex: 1 0 auto;
+            width: 100%;
+        }
+
+        .footer-wrapper {
+            flex-shrink: 0;
+            width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 5px;
+        }
+
+        /* Responsive nav */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 12px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            line-height: 1.2;
+        }
+
+        .logo-main {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo-reg {
+            font-size: 0.65rem;
+            color: #a0aec0;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-contact {
+            background: #2563eb;
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: white !important;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 4px;
+            border-radius: 5px;
+        }
+
+        /* Hero full height on all devices */
+        .hero-header {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0 60px;
+            width: 100%;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .hub-capsule {
+            display: inline-block;
+            background: rgba(37,99,235,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(37,99,235,0.3);
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            color: #dbeafe;
+            margin-bottom: 30px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #3b82f6, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+
+        /* Responsive button group - SEO OPTIMIZED MESSAGES */
+        .hero-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .btn-modern {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1.5px solid transparent;
+            backdrop-filter: blur(4px);
+            white-space: nowrap;
+        }
+
+        /* keep readability on mobile */
+        @media (max-width: 900px) {
+            .btn-modern { white-space: normal; padding: 12px 20px; font-size: 0.9rem; }
+            .hero-title { font-size: 2.6rem; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 2rem; }
+            .hero-p { font-size: 1rem; }
+            .btn-modern { width: 100%; max-width: 340px; margin: 0 auto; }
+        }
+
+        .btn-primary-glow {
+            background: linear-gradient(145deg, #1e3a8a, #172554);
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(30,58,138,0.4);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .btn-glass-outline {
+            background: rgba(15,23,42,0.6);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(37,99,235,0.6);
+            color: white;
+        }
+
+        .btn-glass-outline:hover {
+            background: #1e293b;
+            border-color: #2563eb;
+        }
+
+        /* tech stack grid - responsive */
+        .tech-stack-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 1000px) {
+            .tech-stack-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 700px) {
+            .tech-stack-grid { grid-template-columns: 1fr; }
+        }
+
+        .glass-card {
+            background: rgba(18,25,40,0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 32px;
+            padding: 36px 24px;
+            transition: all 0.3s;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.4);
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            color: #2563eb;
+            margin-bottom: 24px;
+        }
+
+        .glass-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        /* expansion banner responsive */
+        .expansion-banner {
+            background: linear-gradient(105deg, #0f1a2f 0%, #1e2a3a 100%);
+            border-radius: 40px;
+            padding: 40px 50px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin: 60px 0;
+            border: 1px solid rgba(37,99,235,0.3);
+        }
+
+        @media (max-width: 800px) {
+            .expansion-banner { flex-direction: column; text-align: center; gap: 25px; padding: 35px 25px; }
+        }
+
+        .btn-white {
+            background: white;
+            color: #0b1a2f;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* navbar responsive */
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 90px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(8, 12, 25, 0.95);
+                backdrop-filter: blur(20px);
+                width: 70%;
+                height: 100vh;
+                padding: 40px 30px;
+                transition: 0.4s ease-in-out;
+                z-index: 999;
+                border-left: 1px solid #2d3748;
+                gap: 25px;
+            }
+            .nav-links.active { right: 0; }
+            .burger { display: flex; }
+            .logo-main { font-size: 1rem; }
+            .logo-img { width: 48px; height: 48px; }
+        }
+
+        @media (max-width: 480px) {
+            .logo-main { font-size: 0.9rem; }
+            .logo-reg { font-size: 0.55rem; }
+            .hero-header { min-height: 70vh; }
+        }
+
+        /* floating widget responsive */
+        .floating-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            padding: 16px 20px;
+            border-radius: 60px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+
+        .scroll-top-btn {
+            background: #1e293b;
+            border: none;
+            color: white;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 6px 14px black;
+        }
+
+        /* footer already fine, but ensure no overflow */
+        .cyber-footer {
+            background: #030712;
+            padding: 70px 0 20px;
+            border-top: 1px solid #1f2a44;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 1000px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px 0 0;
+            border-top: 1px solid #1f2a44;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        /* fix any text overflow */
+        .logo, .footer-brand-wrapper {
+            word-break: break-word;
+        }
+
+        /* loading screen fine */
+    </style>
 </head>
-
-<body>
-
+<body class="home-page">
 
     <!-- Loading Screen -->
     <div class="loading-screen" id="loadingScreen">
@@ -23,20 +404,14 @@
 
     <canvas id="canvas1"></canvas>
 
-    <!-- navbar  -->
-
-    <nav class="navbar">
+    <!-- Navbar with responsive toggle script integrated inline (for full responsiveness) -->
+    <nav class="navbar home-nav-clean">
         <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <img src="Logo.jpeg" alt="Shan Jireh Enterprise Logo" class="logo-img">
-                <div class="logo-text">
-                    <div class="logo-main">SHAN JIREH <div style="display: inline; color:#3b82f6;">ENTERPRISE</div>
-                    </div>
-                    <div class="logo-reg">(EB-A2025082001277)</div>
-                </div>
+            <a href="index.html" class="home-logo-orbit" aria-label="Shan Jireh Enterprise home">
+                <img src="Logo.jpeg" alt="Shan Jireh Enterprise Logo">
+                <span class="orbit-track" aria-hidden="true"><span class="orbit-angel">👼</span></span>
             </a>
-
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="About.html">About</a></li>
                 <li><a href="Services.html">Services</a></li>
@@ -52,176 +427,224 @@
         </div>
     </nav>
 
+    <!-- MAIN CONTENT WRAPPER (pushes footer) -->
+    <div class="zoom-wrapper">
 
-    <!-- hero section  -->
+        <!-- hero section  -->
+        <header id="home" class="hero-header">
+            <div class="container text-center">
+                <div class="hub-capsule msp-capsule"><span class="live-dot"></span> MANAGED SERVICE PROVIDER · JOHOR & JS-SEZ</div>
 
-    <header id="home" class="hero-header">
-        <div class="container text-center">
-            <div class="hub-capsule">Johor-Singapore IT Hub 2026</div>
+                <h1 class="hero-title msp-hero-title">
+                    <span class="hero-line">Managed IT That Keeps</span>
+                    <span class="hero-line hero-impact">Your Business Moving.</span>
+                </h1>
 
-            <h1 class="hero-title">
-                Resilient Infrastructure for <br>
-                <span class="gradient-text">The Next Era of Business</span>
-            </h1>
+                <p class="hero-p msp-hero-copy">
+                    Jireh-Tech is your hands-on MSP for <strong>24/7 IT monitoring, cybersecurity, cloud migration, backup, and on-site support</strong>—one trusted team keeping your technology secure, stable, and ready for growth.
+                </p>
 
-            <p class="hero-p">
-                Empowering JS-SEZ enterprises with enterprise-grade Virtualization, Managed Security, and Hybrid Cloud
-                solutions. Based in Bandar Dato Onn, Johor Bahru.
-            </p>
-
-            <div class="hero-btn-group">
-                <a href="Services.html#cybersecurity" class="btn-modern btn-primary-glow">
-                    <span style="margin-right: 8px;">🛡️</span> Enterprise Cybersecurity
-                </a>
-
-                <a href="Services.html#hybrid" class="btn-modern btn-glass-outline">
-                    <span style="margin-right: 8px;">🔗</span> Hybrid Integration
-                </a>
-
-                <a href="Services.html#cloud" class="btn-modern btn-primary-glow">
-                    <span style="margin-right: 8px;">☁️</span> Cloud Deployment
-                </a>
-            </div>
-
-        </div>
-    </header>
-
-    <section class="section">
-        <div class="container">
-            <div class="tech-stack-grid">
-                <div class="glass-card">
-                    <div class="card-icon"><i class="fas fa-server"></i></div>
-                    <h3>VMware & Hyper-V</h3>
-                    <p>Expert migration and management of virtualized clusters. We optimize server uptime for
-                        high-demand 24/7 manufacturing environments.</p>
+                <div class="msp-proof-strip" aria-label="Core managed IT services">
+                    <span><i class="fas fa-headset"></i> 24/7 Managed Support</span>
+                    <span><i class="fas fa-shield-halved"></i> Cybersecurity</span>
+                    <span><i class="fas fa-cloud-arrow-up"></i> Hybrid Cloud</span>
+                    <span><i class="fas fa-database"></i> Backup & Recovery</span>
                 </div>
-
-                <div class="glass-card">
-                    <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
-                    <h3>Sophos Ecosystem</h3>
-                    <p>Synchronized security using Sophos XGS Firewalls and Intercept X Endpoint. Proactive threat
-                        hunting for 2026 digital risks.</p>
-                </div>
-
-                <div class="glass-card">
-                    <div class="card-icon"><i class="fas fa-cloud"></i></div>
-                    <h3>Microsoft 365 & Synology</h3>
-                    <p>Implementing the 3-2-1 backup rule. We integrate Synology NAS for cost-effective local redundancy
-                        of M365 assets.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section firm-banner">
-        <div class="container">
-            <div class="expansion-banner">
-                <div class="banner-content">
-                    <h2>Singapore Firm Expanding to JB?</h2>
-                    <p>We provide 'Remote Hands' support and on-ground network setups in the JS-SEZ.</p>
-                </div>
-                <a href="#" class="btn-white btn-contact">Get SEZ Consultation</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hero end  -->
-
-
-
-
-
-    <!-- contact end -->
-
-    <div class="floating-widget">
-        <a href="https://wasap.my/60177611050" target="_blank" class="whatsapp-btn">
-            <i class="fab fa-whatsapp"></i>
-            <span>How can I help you?</span>
-        </a>
-        <button id="scrollToTop" class="scroll-top-btn">
-            <i class="fas fa-arrow-up"></i>
-        </button>
-    </div>
-
-    <!-- footer   -->
-
-    <footer class="cyber-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col brand-col">
-                    <a href="index.html" class="footer-brand-wrapper">
-                        <img src="Logo.jpeg" alt="Shan Jireh Enterprise Logo" class="footer-logo-img">
-                        <h3 class="footer-logo">SHAN JIREH <span>ENTERPRISE</span></h3>
+                <!-- ------------- FULLY SEO / HIGH CONVERSION UPDATED BUTTONS ------------- -->
+                <div class="hero-btn-group">
+                    <!-- #1 Cybersecurity -> HIGH CONVERSION: Free Cloud Consultation + Shield (Strategic) -->
+                    <a href="Services.html#cybersecurity" class="btn-modern btn-primary-glow">
+                        <span style="margin-right: 8px;">🛡️</span> Book a Free IT Health Check
                     </a>
 
-                    <p>The nexus of Johor-Singapore digital infrastructure. Architecting the 2026 economic boom through
-                        elite connectivity.</p>
+                    <!-- #2 Hybrid/Integration -> HIGH CONVERSION: Request a Security Assessment (exact match) -->
+                    <a href="Services.html#hybrid" class="btn-modern btn-glass-outline">
+                        <span style="margin-right: 8px;">🔗</span> Request a Security Assessment
+                    </a>
 
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://wasap.my/60177611050"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="About.html">About Us</a></li>
-                        <li><a href="Services.html">Services</a></li>
-                        <li><a href="Contact.html">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>JS-SEZ Support</h4>
-                    <ul>
-                        <li><a href="#">Network Security</a></li>
-                        <li><a href="#">Cloud Migration</a></li>
-                        <li><a href="#">Elite Support</a></li>
-                        <li><a href="#">Infrastructure</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col ">
-                    <h4>Regional Hub</h4>
-                    <div class="location-box">
-                        <div class="loc-item">
-                            <div class="loc-icon"><i class="fas fa-map-marker-alt"></i></div>
-                            <div class="loc-content">
-                                <span class="loc-label">HQ Address</span>
-                                <p>Bandar Dato Onn, 81100<br>Johor Bahru, Malaysia</p>
-                            </div>
-                        </div>
-
-                        <div class="loc-item">
-                            <div class="loc-icon"><i class="fas fa-phone-alt"></i></div>
-                            <div class="loc-content">
-                                <span class="loc-label">Direct Line</span>
-                                <p>+60 17-761 1050</p>
-                            </div>
-                        </div>
-
-                        <div class="node-status">
-                            <span class="pulse-icon"></span> JS-SEZ Node: Active
-                        </div>
-                    </div>
+                    <!-- #3 Cloud Deployment -> HIGH CONVERSION: Plan Your Cloud Migration -->
+                    <a href="Services.html#cloud" class="btn-modern btn-primary-glow">
+                        <span style="margin-right: 8px;">☁️</span> Plan Your Cloud Migration
+                    </a>
                 </div>
             </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Shan Jireh Enterprise. All Rights Reserved.</p>
-                <div class="footer-tag">STATUS: <span>● ONLINE</span></div>
+        </header>        <!-- skill categories -->
+        <section class="section skill-categories" id="skills">
+            <div class="container">
+                <div class="skills-heading">
+                    <span class="skills-kicker">IN-DEMAND CAPABILITIES</span>
+                    <h2>Modern IT Skills That Protect Growth</h2>
+                    <p>Practical expertise for companies modernizing infrastructure, strengthening cyber resilience, and moving workloads confidently in either direction.</p>
+                </div>
+                <div class="skill-category-grid">
+                    <article class="skill-category-card">
+                        <div class="skill-number">01</div><div class="card-icon"><i class="fas fa-shield-halved"></i></div>
+                        <h3>Cybersecurity & Business Risk Analysis</h3>
+                        <p>Turn technical weaknesses into a clear, prioritized protection plan for management.</p>
+                        <ul class="skill-bullets"><li>Security posture and gap assessment</li><li>Vulnerability, exposure, and risk analysis</li><li>Sophos XGS, XDR, endpoint, and Zero Trust</li></ul>
+                    </article>
+                    <article class="skill-category-card">
+                        <div class="skill-number">02</div><div class="card-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+                        <h3>Two-Way Cloud Migration</h3>
+                        <p>Move the right workloads to the right platform—without locking the business into one direction.</p>
+                        <ul class="skill-bullets"><li>On-premises to Azure and Microsoft 365</li><li>Cloud-to-on-premises repatriation</li><li>Hybrid cloud architecture and workload placement</li></ul>
+                    </article>
+                    <article class="skill-category-card">
+                        <div class="skill-number">03</div><div class="card-icon"><i class="fas fa-server"></i></div>
+                        <h3>Infrastructure Modernization</h3>
+                        <p>Replace fragile legacy systems with a fast, scalable, and supportable technology foundation.</p>
+                        <ul class="skill-bullets"><li>Windows Server and Active Directory</li><li>VMware and Hyper-V transformation</li><li>High availability, storage, and capacity planning</li></ul>
+                    </article>
+                    <article class="skill-category-card">
+                        <div class="skill-number">04</div><div class="card-icon"><i class="fas fa-user-lock"></i></div>
+                        <h3>Identity & Modern Workplace Security</h3>
+                        <p>Protect the new perimeter—people, accounts, devices, and business data wherever work happens.</p>
+                        <ul class="skill-bullets"><li>Microsoft Entra ID and identity governance</li><li>MFA, Conditional Access, and least privilege</li><li>Microsoft 365 security and device control</li></ul>
+                    </article>
+                    <article class="skill-category-card">
+                        <div class="skill-number">05</div><div class="card-icon"><i class="fas fa-database"></i></div>
+                        <h3>Cyber Resilience & Recovery</h3>
+                        <p>Design recovery before disruption, so ransomware or hardware failure becomes a short pause—not a crisis.</p>
+                        <ul class="skill-bullets"><li>Immutable and air-gapped backup strategy</li><li>Synology and Microsoft 365 protection</li><li>Business continuity and recovery testing</li></ul>
+                    </article>
+                    <article class="skill-category-card">
+                        <div class="skill-number">06</div><div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                        <h3>Secure Network & Managed Operations</h3>
+                        <p>Keep every office, cloud, and remote user connected through proactive, security-led operations.</p>
+                        <ul class="skill-bullets"><li>LAN, WAN, VLAN, VPN, Wi-Fi, and SD-WAN</li><li>24/7 monitoring and rapid incident response</li><li>Johor-based Remote Hands and JS-SEZ support</li></ul>
+                    </article>
+                </div>
             </div>
+        </section>
+
+        <!-- expansion banner -->
+        <section class="section firm-banner">
+            <div class="container">
+                <div class="expansion-banner">
+                    <div class="banner-content">
+                        <h2 style="font-size: 1.9rem; font-weight: 700;">Singapore Firm Expanding to JB?</h2>
+                        <p style="font-size: 1.1rem; color: #b0c4de;">We provide 'Remote Hands' support and on-ground network setups in the JS-SEZ.</p>
+                    </div>
+                    <a href="#" class="btn-white" style="font-weight: 700;">Get SEZ Consultation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- floating widgets -->
+        <div class="floating-widget">
+            <a href="https://wasap.my/60177611050" target="_blank" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>Speak to consultant</span>
+            </a>
+            <button id="scrollToTop" class="scroll-top-btn">
+                <i class="fas fa-arrow-up"></i>
+            </button>
         </div>
-    </footer>
+    </div> <!-- end zoom-wrapper -->
 
-    <!-- footer end  -->
+    <!-- footer  -->
+    <div class="footer-wrapper">
+        <footer class="cyber-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col brand-col">
+                        <a href="index.html" class="footer-brand-wrapper" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                            <img src="Logo.jpeg" alt="Shan Jireh Enterprise Logo" class="footer-logo-img" style="width: 60px; height: 60px; border-radius: 14px;">
+                            <h3 class="footer-logo" style="color: white; font-size: 1.4rem;">SHAN JIREH <span style="color: #2563eb;">ENTERPRISE</span></h3>
+                        </a>
+                        <p style="margin-top: 20px; color: #94a3b8;">The nexus of Johor-Singapore digital infrastructure. Architecting the 2026 economic boom through elite connectivity.</p>
+                        <div class="social-links" style="display: flex; gap: 22px; margin-top: 25px; font-size: 1.5rem;">
+                            <a href="#" style="color: #94a3b8;"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://wasap.my/60177611050" style="color: #94a3b8;"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" style="color: #94a3b8;"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4 style="color: white; font-size: 1.2rem; margin-bottom: 24px;">Quick Links</h4>
+                        <ul style="list-style: none; padding: 0; line-height: 2.2;">
+                            <li><a href="index.html" style="color: #a0aec0; text-decoration: none;">Home</a></li>
+                            <li><a href="About.html" style="color: #a0aec0; text-decoration: none;">About Us</a></li>
+                            <li><a href="Services.html" style="color: #a0aec0; text-decoration: none;">Services</a></li>
+                            <li><a href="Contact.html" style="color: #a0aec0; text-decoration: none;">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 style="color: white; font-size: 1.2rem; margin-bottom: 24px;">JS-SEZ Support</h4>
+                        <ul style="list-style: none; padding: 0; line-height: 2.2;">
+                            <li><a href="#" style="color: #a0aec0; text-decoration: none;">Network Security</a></li>
+                            <li><a href="#" style="color: #a0aec0; text-decoration: none;">Cloud Migration</a></li>
+                            <li><a href="#" style="color: #a0aec0; text-decoration: none;">Elite Support</a></li>
+                            <li><a href="#" style="color: #a0aec0; text-decoration: none;">Infrastructure</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 style="color: white; font-size: 1.2rem; margin-bottom: 24px;">Regional Hub</h4>
+                        <div class="location-box">
+                            <div class="loc-item" style="display: flex; gap: 15px; margin-bottom: 20px;">
+                                <div class="loc-icon" style="color: #2563eb;"><i class="fas fa-map-marker-alt"></i></div>
+                                <div class="loc-content">
+                                    <span style="color: #94a3b8; font-size: 0.8rem;">HQ Address</span>
+                                    <p style="color: white;">Bandar Dato Onn, 81100<br>Johor Bahru, Malaysia</p>
+                                </div>
+                            </div>
+                            <div class="loc-item" style="display: flex; gap: 15px; margin-bottom: 20px;">
+                                <div class="loc-icon" style="color: #2563eb;"><i class="fas fa-phone-alt"></i></div>
+                                <div class="loc-content">
+                                    <span style="color: #94a3b8; font-size: 0.8rem;">Direct Line</span>
+                                    <p style="color: white;">+60 17-761 1050</p>
+                                </div>
+                            </div>
+                            <div class="node-status" style="background: #0e1a26; padding: 12px 18px; border-radius: 40px; border-left: 4px solid #22c55e; color: #b3d9ff;">
+                                <span class="pulse-icon" style="color: #22c55e; margin-right: 8px;">●</span> JS-SEZ Node: Active
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p style="color: #6b7280;">&copy; 2026 Shan Jireh Enterprise. All Rights Reserved.</p>
+                    <div class="footer-tag" style="color: #9ca3af;">STATUS: <span style="color: #22c55e;">● ONLINE</span></div>
+                </div>
+            </div>
+        </footer>
+    </div>
 
+    <!-- minimal responsive nav toggle script -->
+    <script>
+        (function() {
+            // mobile toggle
+            const burger = document.getElementById('mobile-toggle');
+            const navLinks = document.getElementById('navLinks');
+            if (burger && navLinks) {
+                burger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('active');
+                });
+                // close on outside click?
+                document.addEventListener('click', function(event) {
+                    if (!navLinks.contains(event.target) && !burger.contains(event.target)) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            }
 
+            // loading screen
+            const loading = document.getElementById('loadingScreen');
+            if (loading) {
+                setTimeout(() => {
+                    loading.style.opacity = '0';
+                    setTimeout(() => { loading.style.display = 'none'; }, 400);
+                }, 800);
+            }
 
-    <script src="script.js"></script>
+            // scroll to top
+            const scrollBtn = document.getElementById('scrollToTop');
+            if (scrollBtn) {
+                scrollBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        })();
+    </script>
+    <!-- canvas effect will be in script.js; but we focus on responsiveness & SEO buttons -->
 </body>
-
 </html>

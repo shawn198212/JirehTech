@@ -130,6 +130,11 @@ function init() {
             aboutSlides[index].classList.add('active');
         }
     }
+// Auto-swap every 1 second
+setInterval(() => {
+    aboutCurrentIndex = (aboutCurrentIndex + 1) % aboutSlides.length;
+    updateAboutSlider(aboutCurrentIndex);
+}, 4000); // 1000ms = 1 second
 
     if (aboutNextBtn && aboutPrevBtn) {
         aboutNextBtn.addEventListener('click', () => {
@@ -316,6 +321,8 @@ scrollToTopBtn.addEventListener('click', () => {
         behavior: 'smooth'
     });
 });
+
+
 
 // Start Everything
 createDots();

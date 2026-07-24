@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SHAN JIREH ENTERPRISE | Network & Security Solutions</title>
-    <link rel="stylesheet" href="style.css?v=1.2">
+    <link rel="stylesheet" href="style.css?v=1.5">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -198,6 +198,25 @@
 
 
     <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.portfolio-item');
+            cards.forEach((card, index) => {
+                card.style.setProperty('--portfolio-delay', `${index * 110}ms`);
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('portfolio-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.22 });
+
+            cards.forEach(card => observer.observe(card));
+        });
+    </script>
 </body>
 
 </html>

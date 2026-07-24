@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SHAN JIREH ENTERPRISE | Network & Security Solutions</title>
-    <link rel="stylesheet" href="style.css?v=1.2">
+    <link rel="stylesheet" href="style.css?v=1.5">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -53,12 +53,12 @@
 
 
     <!-- services  -->
-
+<div class="service-wrapp" >
     <section id="services" class="section">
         <div class="container">
             <div class="focus-header">
                 <div class="title-container">
-                    <h2 class="section-title">Our Services</h2>
+                    <h2 class="section-title">Technology That Keeps Business Moving</h2>
                     <div class="title-underline"></div>
                 </div>
                 <p class="section-subtitle">
@@ -70,42 +70,42 @@
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-network-wired"></i></div>
                     <h3>Network Infrastructure</h3>
-                    <p>Robust LAN/WAN networks, cabling, and switching solutions.</p>
+                    <p>Fast, stable connectivity engineered to keep every user, site, and critical system moving.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-shield-halved"></i></div>
                     <h3>Cybersecurity & Firewalls</h3>
-                    <p>Advanced threat protection and intrusion detection systems.</p>
+                    <p>Contain attacks before they become outages with intelligent firewalling and active threat prevention.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-laptop-medical"></i></div>
                     <h3>Endpoint Security</h3>
-                    <p>Protection for all devices against malware and ransomware.</p>
+                    <p>Give every laptop, server, and mobile device an always-on shield against ransomware and modern malware.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-user-lock"></i></div>
                     <h3>Identity & Access</h3>
-                    <p>Secure IAM solutions and Multi-Factor Authentication (MFA).</p>
+                    <p>Make access effortless for trusted users—and exceptionally difficult for everyone else.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-server"></i></div>
                     <h3>Server & Virtualization</h3>
-                    <p>Deployment of physical servers and VMware/Hyper-V.</p>
+                    <p>Transform server capacity into a resilient, efficient platform that scales without wasted resources.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-cloud"></i></div>
                     <h3>Cloud & Email Security</h3>
-                    <p>Securing cloud workloads and anti-phishing solutions.</p>
+                    <p>Protect email, identities, and cloud workloads so your team can collaborate without hesitation.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-robot"></i></div>
                     <h3>Security Automation</h3>
-                    <p>Automating routine network tasks and security responses.</p>
+                    <p>Respond in seconds, not hours, by automating repetitive operations and high-priority security actions.</p>
                 </div>
                 <div class="service-card">
                     <div class="icon-wrapper"><i class="fas fa-headset"></i></div>
                     <h3>Managed IT Services</h3>
-                    <p>Proactive 24/7 monitoring and helpdesk support.</p>
+                    <p>Stay focused on your business while we detect issues early and restore momentum quickly.</p>
                 </div>
             </div>
         </div>
@@ -198,9 +198,9 @@
             <i class="fas fa-arrow-up"></i>
         </button>
     </div>
-
+</div>
     <!-- footer   -->
-
+<div class="sf-wrapp" >
     <footer class="cyber-footer">
         <div class="container">
             <div class="footer-grid">
@@ -272,12 +272,27 @@
             </div>
         </div>
     </footer>
-
+</div>
     <!-- footer end  -->
 
 
 
     <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const serviceCards = document.querySelectorAll('.service-card, .command-card, .tech-pill');
+            serviceCards.forEach((card, index) => card.style.setProperty('--service-delay', `${(index % 8) * 80}ms`));
+            const serviceObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('service-card-visible');
+                        serviceObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            serviceCards.forEach(card => serviceObserver.observe(card));
+        });
+    </script>
 </body>
 
 </html>
