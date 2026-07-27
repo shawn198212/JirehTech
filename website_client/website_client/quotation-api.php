@@ -7,7 +7,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $pdo = quotation_db();
-if (!$pdo) {
+$config = quotation_config();
+if (!$pdo || empty($config['write_enabled'])) {
     quotation_json([
         'ok' => false,
         'demo' => true,
@@ -89,4 +90,3 @@ try {
     error_log('Quotation save error: ' . $error->getMessage());
     quotation_json(['ok' => false, 'message' => 'The quotation could not be saved.'], 500);
 }
-
