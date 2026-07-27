@@ -1,3 +1,31 @@
+
+window.addEventListener('load', () => {
+    // Shifting from 'Initializing Experience' to brand-specific terminology
+    setTimeout(() => {
+        const loader = document.getElementById('loadingScreen');
+        if (loader) loader.classList.add('hidden');
+    }, 1200); // 1.2 seconds feels premium and deliberate
+});
+
+
+// active link 
+
+// --- ACTIVE LINK DETECTION ---
+document.addEventListener('DOMContentLoaded', () => {
+    const currentPath = window.location.pathname.split("/").pop();
+    const navLinksList = document.querySelectorAll('.nav-links a');
+
+    navLinksList.forEach(link => {
+        const linkPath = link.getAttribute('href');
+
+        // If current path matches href, or if path is empty (homepage)
+        if (currentPath === linkPath || (currentPath === "" && linkPath === "index.html")) {
+            link.classList.add('active');
+        }
+    });
+});
+
+
 // --- 1. PARTICLE NETWORK BACKGROUND ---
 const canvas = document.getElementById('canvas1');
 const ctx = canvas.getContext('2d');
@@ -84,6 +112,46 @@ function init() {
     }
 }
 
+
+
+
+// About Us Slider Logic
+
+// About Us Slider Logic
+{
+    const aboutSlides = document.querySelectorAll('.about-image-block .image-frame');
+    const aboutNextBtn = document.querySelector('.about-image-block .next');
+    const aboutPrevBtn = document.querySelector('.about-image-block .prev');
+    let aboutCurrentIndex = 0;
+
+    function updateAboutSlider(index) {
+        aboutSlides.forEach(slide => slide.classList.remove('active'));
+        if (aboutSlides[index]) {
+            aboutSlides[index].classList.add('active');
+        }
+    }
+// Auto-swap every 1 second
+setInterval(() => {
+    aboutCurrentIndex = (aboutCurrentIndex + 1) % aboutSlides.length;
+    updateAboutSlider(aboutCurrentIndex);
+}, 4000); // 1000ms = 1 second
+
+    if (aboutNextBtn && aboutPrevBtn) {
+        aboutNextBtn.addEventListener('click', () => {
+            aboutCurrentIndex = (aboutCurrentIndex + 1) % aboutSlides.length;
+            updateAboutSlider(aboutCurrentIndex);
+        });
+
+        aboutPrevBtn.addEventListener('click', () => {
+            aboutCurrentIndex = (aboutCurrentIndex - 1 + aboutSlides.length) % aboutSlides.length;
+            updateAboutSlider(aboutCurrentIndex);
+        });
+    }
+}
+
+
+
+
 // Connect Particles with Lines
 function connect() {
     let opacityValue = 1;
@@ -153,13 +221,22 @@ function createDots() {
 }
 
 function updateSlider() {
-    slides.forEach(slide => slide.classList.remove('active'));
+    slides.forEach(slide => {
+        slide.classList.remove('active');
+        // This ensures the zoom restarts on every transition
+        if (!slide.classList.contains('active')) {
+            slide.style.transition = 'none';
+            slide.offsetHeight; // trigger reflow
+            slide.style.transition = '';
+        }
+    });
+
     slides[currentSlide].classList.add('active');
+
     const dots = document.querySelectorAll('.dot');
     dots.forEach(dot => dot.classList.remove('active'));
     if (dots[currentSlide]) dots[currentSlide].classList.add('active');
 }
-
 function nextSlide() {
     currentSlide++;
     if (currentSlide >= totalSlides) currentSlide = 0;
@@ -192,6 +269,9 @@ function handleSwipe() {
 
 function startTimer() { autoSlideInterval = setInterval(nextSlide, 5000); }
 function resetTimer() { clearInterval(autoSlideInterval); startTimer(); }
+
+
+
 
 
 // --- 3. MOBILE MENU & CLICK OUTSIDE ---
@@ -241,6 +321,8 @@ scrollToTopBtn.addEventListener('click', () => {
         behavior: 'smooth'
     });
 });
+
+
 
 // Start Everything
 createDots();
