@@ -29,15 +29,15 @@
 .item-remove { position:absolute; top:6px; right:7px; border:0; color:#fca5a5; background:transparent; cursor:pointer; }
 #form-message { min-height:24px; margin-top:12px; font-size:.82rem; color:#fca5a5; }
 .paper-wrap { overflow:auto; padding-bottom:30px; }
-.quotation-paper { width:210mm; min-height:297mm; margin:0 auto; padding:25.4mm; color:#111827; background:#fff; box-shadow:0 18px 55px rgba(0,0,0,.42); font-family:Arial,sans-serif; font-size:9.7pt; line-height:1.35; }
-.document-header { display:grid; grid-template-columns:1.35fr 1fr; gap:22px; padding-bottom:14px; border-bottom:3px solid #b91c1c; }
-.document-header h2 { margin:0; color:#991b1b; font-size:17pt; letter-spacing:.2px; }
-.document-header strong { font-size:9pt; }
-.document-header p { margin:10px 0 0; }
+.quotation-paper { width:210mm; min-height:297mm; margin:0 auto; padding:18mm 20mm; color:#111827; background:#fff; box-shadow:0 18px 55px rgba(0,0,0,.42); font-family:Arial,sans-serif; font-size:9pt; line-height:1.25; }
+.document-header { display:grid; grid-template-columns:1.45fr 1fr; gap:16px; padding-bottom:8px; border-bottom:2px solid #b91c1c; }
+.document-header h2 { margin:0; color:#991b1b; font-size:13pt; line-height:1.1; letter-spacing:.1px; }
+.document-header strong { font-size:8pt; }
+.document-header p { margin:5px 0 0; font-size:8.3pt; line-height:1.25; }
 .document-meta { text-align:right; }
-.document-meta h1 { margin:0 0 14px; color:#991b1b; font-size:22pt; }
-.document-meta p { margin:3px 0; }
-.bill-to { margin:18px 0 13px; }
+.document-meta h1 { margin:0 0 7px; color:#991b1b; font-size:15pt; line-height:1; }
+.document-meta p { margin:2px 0; font-size:8.5pt; }
+.bill-to { margin:10px 0 8px; }
 .bill-to h3,.document-notes h3 { margin:0 0 4px; color:#991b1b; font-size:10pt; }
 .bill-to p { margin:0; }
 #preview-location:not(:empty)::before { content:" | "; }
@@ -64,6 +64,5 @@
     .no-print { display:none!important; }
     html,body,.quotation-app { width:210mm; min-height:297mm; margin:0; padding:0; background:#fff; }
     .quotation-workspace,.paper-wrap { display:block; width:auto; margin:0; padding:0; overflow:visible; }
-    .quotation-paper { width:210mm; min-height:297mm; margin:0; padding:25.4mm; box-shadow:none; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .quotation-paper { width:210mm; min-height:297mm; margin:0; padding:18mm 20mm; box-shadow:none; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 }
-

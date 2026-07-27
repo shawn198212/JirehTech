@@ -54,14 +54,14 @@ $displayNumber = 'INV-' . date('Y-m') . ' 001';
             </div>
             <div class="field-grid two">
                 <label>Customer / company
-                    <input type="text" id="customer-name" value="Madison America M Sdn. Bhd.">
+                    <input type="text" id="customer-name" placeholder="Customer or company name">
                 </label>
                 <label>Location
-                    <input type="text" id="customer-location" value="Johor Bahru">
+                    <input type="text" id="customer-location" placeholder="Location">
                 </label>
             </div>
             <label>Attention
-                <input type="text" id="attention" value="Jason / Charvie">
+                <input type="text" id="attention" placeholder="Contact person">
             </label>
 
             <div class="editor-heading">
@@ -74,23 +74,17 @@ $displayNumber = 'INV-' . date('Y-m') . ' 001';
                 <input type="number" id="tax" min="0" step="0.01" value="0.00">
             </label>
             <label>Work completed / scope
-                <textarea id="work-completed" rows="6">Inspected CCTV cameras and recording devices.
-Verified camera connectivity and recording status.
-Reconfigured CCTV system settings.
-Optimized CCTV configuration.
-Performed end-to-end system testing.
-Confirmed the CCTV system is operating normally after reconfiguration.</textarea>
+                <textarea id="work-completed" rows="5" placeholder="Enter the work scope or completed work"></textarea>
             </label>
             <label>Payment information
-                <textarea id="payment-notes" rows="5">Amount Due: RM250.00
+                <textarea id="payment-notes" rows="5">Amount Due: RM0.00
 Bank Name: Bank Simpanan Nasional (BSN)
 Account Number: 01149-41-10010755-2
 Account Holder: Shanmuganathan</textarea>
             </label>
             <label>Important notes
                 <textarea id="important-notes" rows="4">Thank you for your support and trust in our services!
-Please include the quotation number as the payment reference when making your bank transfer.
-We appreciate your business and look forward to serving you again.</textarea>
+Please include the quotation number as the payment reference when making your bank transfer.</textarea>
             </label>
             <label>Status
                 <select id="status">
@@ -153,4 +147,3 @@ We appreciate your business and look forward to serving you again.</textarea>
     <script src="quotation.js?v=1.0"></script>
 </body>
 </html>
-
