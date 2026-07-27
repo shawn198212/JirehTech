@@ -60,7 +60,7 @@ class Particle {
     draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-        ctx.fillStyle = '#22c55e'; // Brand Green
+        ctx.fillStyle = '#ef4444'; // Brand Red
         ctx.fill();
     }
     // Update particle position
@@ -106,7 +106,7 @@ function init() {
         let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
         let directionX = (Math.random() * 2) - 1; // Speed
         let directionY = (Math.random() * 2) - 1;
-        let color = '#22c55e';
+        let color = '#ef4444';
 
         particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
     }
