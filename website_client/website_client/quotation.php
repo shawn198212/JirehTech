@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/quotation-lib.php';
-$dbReady = quotation_db() instanceof PDO;
+$config = quotation_config();
+$dbConnected = quotation_db() instanceof PDO;
+$dbReady = $dbConnected && !empty($config['write_enabled']);
 $today = date('Y-m-d');
 $displayNumber = 'INV-' . date('Y-m') . ' 001';
 ?>
@@ -30,7 +32,7 @@ $displayNumber = 'INV-' . date('Y-m') . ' 001';
             <p>Type your quotation information, review the A4 preview, then print.</p>
             <div class="quotation-toolbar-actions">
                 <span class="db-status <?= $dbReady ? 'ready' : 'demo' ?>">
-                    <?= $dbReady ? 'MySQL connected' : 'Preview mode' ?>
+                <?= $dbConnected ? 'MySQL configured' : 'Preview mode' ?>
                 </span>
                 <button type="button" class="q-btn secondary" id="new-quotation">New</button>
                 <button type="button" class="q-btn" id="save-quotation" <?= $dbReady ? '' : 'disabled' ?>>Save</button>
