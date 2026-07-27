@@ -38,3 +38,12 @@ jobs:
             **/private-data/**
             **/*.zip
             **/README.md
+
+      - name: Remove obsolete website files
+        env:
+          CPANEL_FTP_SERVER: ${{ secrets.CPANEL_FTP_SERVER }}
+          CPANEL_FTP_USERNAME: ${{ secrets.CPANEL_FTP_USERNAME }}
+          CPANEL_FTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
+          CPANEL_SERVER_DIR: ${{ vars.CPANEL_SERVER_DIR }}
+          LOCAL_SITE_DIR: website_client/website_client
+        run: python .github/scripts/clean_cpanel.py
