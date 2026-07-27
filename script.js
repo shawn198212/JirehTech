@@ -3,7 +3,7 @@ window.addEventListener('load', () => {
     // Shifting from 'Initializing Experience' to brand-specific terminology
     setTimeout(() => {
         const loader = document.getElementById('loadingScreen');
-        loader.classList.add('hidden');
+        if (loader) loader.classList.add('hidden');
     }, 1200); // 1.2 seconds feels premium and deliberate
 });
 
