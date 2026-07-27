@@ -2,12 +2,7 @@
   const $ = (id) => document.getElementById(id);
   const editor = $('item-editor');
   const money = (value) => `RM ${Number(value || 0).toFixed(2)}`;
-  const defaultItems = [
-    ['On-site inspection, health check, and reconfiguration of the CCTV system','1','250.00'],
-    ['Checked CCTV cameras, NVR/DVR, network connectivity, recording, and playback functions','Included','Included'],
-    ['Reconfigured and optimized CCTV system settings','Included','Included'],
-    ['Performed end-to-end testing to ensure normal operation','Included','Included']
-  ];
+  const defaultItems = [['', '1', '0.00']];
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -57,7 +52,6 @@
     $('preview-location').textContent = text('customer-location');
     $('preview-attention').textContent = text('attention');
     $('preview-work').textContent = text('work-completed');
-    $('preview-payment').textContent = text('payment-notes');
     $('preview-notes').textContent = text('important-notes').replaceAll('the quotation number', $('preview-number').textContent);
     const items = fields();
     $('preview-items').innerHTML = items.map((item,index) =>
@@ -65,9 +59,12 @@
     ).join('');
     const subtotal = items.reduce((sum,item) => sum + item.line_total, 0);
     const tax = Number($('tax').value || 0);
+    const total = subtotal + tax;
+    $('preview-payment').textContent = text('payment-notes')
+      .replace(/^Amount Due:.*$/m, `Amount Due: ${money(total)}`);
     $('preview-subtotal').textContent = money(subtotal);
     $('preview-tax').textContent = money(tax);
-    $('preview-total').textContent = money(subtotal + tax);
+    $('preview-total').textContent = money(total);
   }
   function payload() {
     return {
@@ -105,4 +102,3 @@
   defaultItems.forEach(addItem);
   update();
 })();
-
