@@ -46,6 +46,7 @@
   function text(id) { return $(id).value.trim(); }
   function update() {
     const date = text('quotation-date');
+    $('preview-custom-header').textContent = text('custom-header');
     $('preview-date').textContent = formatDate(date);
     $('preview-due').textContent = text('due-date');
     $('preview-customer').textContent = text('customer-name');

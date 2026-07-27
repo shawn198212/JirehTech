@@ -14,25 +14,10 @@ $displayNumber = 'INV-' . date('Y-m') . ' 001';
     <title>Quotation Builder | Shan Jireh Enterprise</title>
     <link rel="icon" type="image/jpeg" href="Logo.jpeg">
     <link rel="stylesheet" href="style.css?v=3.2">
-    <link rel="stylesheet" href="quotation.css?v=1.1">
+    <link rel="stylesheet" href="quotation.css?v=1.2">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="quotation-app">
-    <nav class="quotation-toolbar no-print">
-        <a href="index.html" class="quotation-brand">
-            <img src="Logo.jpeg" alt="Shan Jireh Enterprise">
-            <span>Quotation Builder</span>
-        </a>
-        <div class="quotation-toolbar-actions">
-            <span class="db-status <?= $dbReady ? 'ready' : 'demo' ?>">
-                <?= $dbReady ? 'MySQL connected' : 'Preview mode' ?>
-            </span>
-            <button type="button" class="q-btn secondary" id="new-quotation">New</button>
-            <button type="button" class="q-btn" id="save-quotation" <?= $dbReady ? '' : 'disabled' ?>>Save</button>
-            <button type="button" class="q-btn primary" id="print-quotation">Print / PDF</button>
-        </div>
-    </nav>
-
     <?php if (!$dbReady): ?>
     <div class="setup-notice no-print">
         The quotation page is ready for visual testing and PDF printing. MySQL saving will activate after the private database details are added.
@@ -42,16 +27,21 @@ $displayNumber = 'INV-' . date('Y-m') . ' 001';
     <main class="quotation-workspace">
         <aside class="quotation-editor no-print">
             <h1>Quotation details</h1>
-            <p>Enter the information, review the A4 preview, then save and print.</p>
-
-            <div class="field-grid two">
-                <label>Quotation date
-                    <input type="date" id="quotation-date" value="<?= htmlspecialchars($today) ?>">
-                </label>
-                <label>Due date
-                    <input type="text" id="due-date" value="Upon Receipt">
-                </label>
+            <p>Type your quotation information, review the A4 preview, then print.</p>
+            <div class="quotation-toolbar-actions">
+                <span class="db-status <?= $dbReady ? 'ready' : 'demo' ?>">
+                    <?= $dbReady ? 'MySQL connected' : 'Preview mode' ?>
+                </span>
+                <button type="button" class="q-btn secondary" id="new-quotation">New</button>
+                <button type="button" class="q-btn" id="save-quotation" <?= $dbReady ? '' : 'disabled' ?>>Save</button>
+                <button type="button" class="q-btn primary" id="print-quotation">Print / PDF</button>
             </div>
+
+            <label>Header and quotation details
+                <textarea id="custom-header" rows="7" placeholder="Type your company name, quotation number, date, address or any other header information here"></textarea>
+            </label>
+            <input type="hidden" id="quotation-date" value="<?= htmlspecialchars($today) ?>">
+            <input type="hidden" id="due-date" value="">
             <div class="field-grid two">
                 <label>Customer / company
                     <input type="text" id="customer-name" placeholder="Customer or company name">
@@ -97,21 +87,10 @@ Please include the quotation number as the payment reference when making your ba
 
         <section class="paper-wrap">
             <article class="quotation-paper" id="quotation-paper">
-                <header class="document-header">
-                    <div>
-                        <h2>SHAN JIREH ENTERPRISE</h2>
-                        <strong>EB-A2025082001277</strong>
-                        <p>No. 33, Jalan Perjiranan 15/17,<br>
-                        Bandar Dato Onn, 81100 Johor Bahru, Johor<br>
-                        Tel: 017-7611050&nbsp; | &nbsp;Email: shan@jireh-tech.my</p>
-                    </div>
-                    <div class="document-meta">
-                        <h1>QUOTATION</h1>
-                        <p><b>Quotation No.:</b> <span id="preview-number"><?= htmlspecialchars($displayNumber) ?></span></p>
-                        <p><b>Quotation Date:</b> <span id="preview-date"></span></p>
-                        <p><b>Due Date:</b> <span id="preview-due">Upon Receipt</span></p>
-                    </div>
-                </header>
+                <div class="custom-document-header" id="preview-custom-header"></div>
+                <span id="preview-number" hidden><?= htmlspecialchars($displayNumber) ?></span>
+                <span id="preview-date" hidden></span>
+                <span id="preview-due" hidden></span>
 
                 <section class="bill-to">
                     <h3>BILL TO</h3>
@@ -144,6 +123,6 @@ Please include the quotation number as the payment reference when making your ba
         </section>
     </main>
     <script>window.QUOTATION_DB_READY = <?= $dbReady ? 'true' : 'false' ?>;</script>
-    <script src="quotation.js?v=1.1"></script>
+    <script src="quotation.js?v=1.2"></script>
 </body>
 </html>
