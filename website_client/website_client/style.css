@@ -3321,15 +3321,15 @@ body {
 .screen-greeter {
     position: fixed;
     top: 50%;
-    right: 18px;
+    left: 18px;
     z-index: 5000;
     display: flex;
     align-items: center;
     gap: 10px;
-    pointer-events: none;
-    transform: translate(135%, -50%);
+    pointer-events: auto;
+    transform: translate(-135%, -50%);
     animation: greeterArrive 0.55s 1.6s cubic-bezier(.2, 1.25, .3, 1) forwards,
-        greeterLeave 0.55s 7.2s ease-in forwards;
+        greeterLeave 0.55s 8.2s ease-in forwards;
 }
 
 .screen-knock {
@@ -3350,13 +3350,13 @@ body {
     padding: 12px 16px;
     color: #fecaca;
     border: 1px solid rgba(248, 113, 113, 0.45);
-    border-radius: 18px 4px 18px 18px;
+    border-radius: 4px 18px 18px 18px;
     background: rgba(24, 6, 8, 0.94);
     box-shadow: 0 18px 46px rgba(69, 10, 10, 0.42);
     backdrop-filter: blur(14px);
     opacity: 0;
-    transform: scale(.65) translateX(24px);
-    transform-origin: right center;
+    transform: scale(.65) translateX(-24px);
+    transform-origin: left center;
     animation: hiBubbleOpen 0.5s 3.2s cubic-bezier(.2, 1.35, .3, 1) forwards;
 }
 
@@ -3373,6 +3373,29 @@ body {
     letter-spacing: .03em;
 }
 
+.greeter-sound-toggle {
+    margin-top: 8px;
+    padding: 5px 9px;
+    color: #fecaca;
+    font: inherit;
+    font-size: .65rem;
+    font-weight: 700;
+    border: 1px solid rgba(248, 113, 113, 0.38);
+    border-radius: 999px;
+    background: rgba(220, 38, 38, 0.16);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.greeter-sound-toggle:hover,
+.greeter-sound-toggle:focus-visible {
+    background: rgba(220, 38, 38, 0.32);
+    border-color: rgba(252, 165, 165, 0.7);
+    transform: translateY(-1px);
+    outline: none;
+}
+
 @keyframes greeterArrive {
     to { transform: translate(0, -50%); }
 }
@@ -3387,7 +3410,7 @@ body {
 }
 
 @keyframes greeterLeave {
-    to { opacity: 0; transform: translate(135%, -50%); }
+    to { opacity: 0; transform: translate(-135%, -50%); }
 }
 
 @media (max-width: 900px) {
@@ -3406,9 +3429,10 @@ body {
 
     .screen-greeter {
         top: auto;
-        right: 12px;
+        right: auto;
+        left: 12px;
         bottom: 84px;
-        transform: translateX(135%);
+        transform: translateX(-135%);
         animation-name: greeterArriveMobile, greeterLeaveMobile;
     }
 }
@@ -3418,16 +3442,46 @@ body {
 }
 
 @keyframes greeterLeaveMobile {
-    to { opacity: 0; transform: translateX(135%); }
+    to { opacity: 0; transform: translateX(-135%); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .orbit-track,
-    .brand-orbit-track {
-        animation: none !important;
+/* Keep the Home navbar consistent with every secondary page. */
+.home-page .navbar {
+    height: 85px !important;
+}
+
+.home-page .home-nav-clean .nav-container {
+    justify-content: space-between;
+}
+
+.home-page .home-header-logo {
+    gap: 15px;
+}
+
+.home-page .brand-logo-orbit {
+    width: 62px;
+    height: 62px;
+    flex-basis: 62px;
+}
+
+.home-page .brand-logo-orbit .logo-img {
+    width: 52px;
+    height: 52px;
+}
+
+@media (max-width: 900px) {
+    .home-page .navbar {
+        height: 85px !important;
     }
 
-    .screen-greeter {
-        display: none;
+    .home-page .brand-logo-orbit {
+        width: 56px;
+        height: 56px;
+        flex-basis: 56px;
+    }
+
+    .home-page .brand-logo-orbit .logo-img {
+        width: 46px;
+        height: 46px;
     }
 }
