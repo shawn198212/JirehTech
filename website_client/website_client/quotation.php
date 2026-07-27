@@ -14,7 +14,7 @@ $displayNumber = 'INV-' . date('Y-m') . ' 001';
     <title>Quotation Builder | Shan Jireh Enterprise</title>
     <link rel="icon" type="image/jpeg" href="Logo.jpeg">
     <link rel="stylesheet" href="style.css?v=3.2">
-    <link rel="stylesheet" href="quotation.css?v=1.0">
+    <link rel="stylesheet" href="quotation.css?v=1.1">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="quotation-app">
@@ -144,6 +144,6 @@ Please include the quotation number as the payment reference when making your ba
         </section>
     </main>
     <script>window.QUOTATION_DB_READY = <?= $dbReady ? 'true' : 'false' ?>;</script>
-    <script src="quotation.js?v=1.0"></script>
+    <script src="quotation.js?v=1.1"></script>
 </body>
 </html>
