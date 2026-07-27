@@ -51,33 +51,36 @@ jobs:
             shift 2
             curl --fail-with-body --silent --show-error \
               -H "Authorization: cpanel ${CPANEL_API_USERNAME}:${CPANEL_API_TOKEN}" \
+              -H "Accept: application/json" \
+              -H "Content-Type: application/x-www-form-urlencoded" \
+              -H "User-Agent: JirehTech-GitHub-Actions/1.0" \
               --get "${api_base}/${module}/${function}" "$@"
           }
 
           database_result="$(call_uapi Mysql create_database --data-urlencode "name=${db_name}")"
-          if [[ "$(jq -r '.status // 0' <<<"${database_result}")" != "1" ]] &&
-             ! jq -e '((.errors // []) | join(" ")) | test("exist"; "i")' <<<"${database_result}" >/dev/null; then
+          if [[ "$(jq -r '.result.status // 0' <<<"${database_result}")" != "1" ]] &&
+             ! jq -e '((.result.errors // []) | join(" ")) | test("exist"; "i")' <<<"${database_result}" >/dev/null; then
             echo "Unable to create quotation database."
-            jq '{status,errors,messages}' <<<"${database_result}"
+            jq '.result | {status,errors,messages}' <<<"${database_result}"
             exit 1
           fi
 
           user_result="$(call_uapi Mysql create_user \
             --data-urlencode "name=${db_user}" \
             --data-urlencode "password=${db_password}")"
-          if [[ "$(jq -r '.status // 0' <<<"${user_result}")" != "1" ]] &&
-             ! jq -e '((.errors // []) | join(" ")) | test("exist"; "i")' <<<"${user_result}" >/dev/null; then
+          if [[ "$(jq -r '.result.status // 0' <<<"${user_result}")" != "1" ]] &&
+             ! jq -e '((.result.errors // []) | join(" ")) | test("exist"; "i")' <<<"${user_result}" >/dev/null; then
             echo "Unable to create quotation database user."
-            jq '{status,errors,messages}' <<<"${user_result}"
+            jq '.result | {status,errors,messages}' <<<"${user_result}"
             exit 1
           fi
 
           password_result="$(call_uapi Mysql set_password \
             --data-urlencode "user=${db_user}" \
             --data-urlencode "password=${db_password}")"
-          if [[ "$(jq -r '.status // 0' <<<"${password_result}")" != "1" ]]; then
+          if [[ "$(jq -r '.result.status // 0' <<<"${password_result}")" != "1" ]]; then
             echo "Unable to secure the quotation database user."
-            jq '{status,errors,messages}' <<<"${password_result}"
+            jq '.result | {status,errors,messages}' <<<"${password_result}"
             exit 1
           fi
 
@@ -85,9 +88,9 @@ jobs:
             --data-urlencode "user=${db_user}" \
             --data-urlencode "database=${db_name}" \
             --data-urlencode "privileges=ALL PRIVILEGES")"
-          if [[ "$(jq -r '.status // 0' <<<"${grant_result}")" != "1" ]]; then
+          if [[ "$(jq -r '.result.status // 0' <<<"${grant_result}")" != "1" ]]; then
             echo "Unable to grant quotation database permissions."
-            jq '{status,errors,messages}' <<<"${grant_result}"
+            jq '.result | {status,errors,messages}' <<<"${grant_result}"
             exit 1
           fi
 
