@@ -16,7 +16,7 @@ $displayNumber = 'INV-' . date('Y-m') . ' 001';
     <title>Quotation Builder | Shan Jireh Enterprise</title>
     <link rel="icon" type="image/jpeg" href="Logo.jpeg">
     <link rel="stylesheet" href="style.css?v=3.2">
-    <link rel="stylesheet" href="quotation.css?v=1.2">
+    <link rel="stylesheet" href="quotation.css?v=1.3">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="quotation-app">
@@ -89,6 +89,18 @@ Please include the quotation number as the payment reference when making your ba
 
         <section class="paper-wrap">
             <article class="quotation-paper" id="quotation-paper">
+                <header class="permanent-document-header">
+                    <img src="Logo.jpeg" alt="Shan Jireh Enterprise logo">
+                    <div class="permanent-company-details">
+                        <strong>SHAN JIREH ENTERPRISE</strong>
+                        <span>EB-A2025082001277</span>
+                        <address>
+                            No. 33, Jalan Perjiranan 15/17,<br>
+                            Bandar Dato Onn, 81100 Johor Bahru, Johor<br>
+                            Tel: 017-7611050 &nbsp;|&nbsp; Email: shan@jireh-tech.my
+                        </address>
+                    </div>
+                </header>
                 <div class="custom-document-header" id="preview-custom-header"></div>
                 <span id="preview-number" hidden><?= htmlspecialchars($displayNumber) ?></span>
                 <span id="preview-date" hidden></span>
@@ -125,6 +137,6 @@ Please include the quotation number as the payment reference when making your ba
         </section>
     </main>
     <script>window.QUOTATION_DB_READY = <?= $dbReady ? 'true' : 'false' ?>;</script>
-    <script src="quotation.js?v=1.2"></script>
+    <script src="quotation.js?v=1.3"></script>
 </body>
 </html>
