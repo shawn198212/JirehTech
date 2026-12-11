@@ -1,0 +1,193 @@
+.business-offers {
+    color: #f7f7f3;
+    background-color: #10191e;
+    background-image: linear-gradient(90deg, #10191e 4%, rgba(16, 25, 30, .92) 35%, rgba(16, 25, 30, .36) 100%),
+                      url("it-support-johor.webp");
+    background-position: center, center 45%;
+    background-size: cover;
+    padding: clamp(34px, 5vw, 78px) 0 clamp(36px, 4.4vw, 68px);
+    border-bottom: 1px solid #344047;
+}
+
+.home-page .navbar {
+    position: relative;
+    background: #10191e;
+}
+
+.home-page .burger {
+    background: transparent;
+    border: 0;
+    padding: 8px;
+}
+
+.home-page .btn-contact {
+    color: #222019 !important;
+}
+
+.offers-inner,
+.guide-inner {
+    width: min(90%, 1120px);
+    margin-inline: auto;
+}
+
+.offer-location,
+.guide-brand {
+    color: #ffe071;
+    font-size: .83rem;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: .075em;
+}
+
+.business-offers h1,
+.guide-page h1 {
+    margin: .2em 0;
+    color: #fff;
+    font-size: clamp(2.35rem, 5.2vw, 4.6rem);
+    font-weight: 700;
+    letter-spacing: -.05em;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+.offer-intro {
+    max-width: 49ch;
+    color: #e3e9e9;
+    font-size: clamp(.98rem, 1.5vw, 1.16rem);
+    line-height: 1.5;
+}
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 25px);
+    max-width: 1000px;
+    margin-top: clamp(20px, 3vw, 38px);
+}
+
+.offer-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    gap: 12px 16px;
+    padding: clamp(20px, 2.2vw, 32px);
+    color: #1c282c;
+    background: #f7f7f1;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 17px;
+    scroll-margin-top: 20px;
+}
+
+.offer-card:first-child {
+    background: #ffdf73;
+}
+
+.offer-card h2 {
+    margin: 0;
+    color: #172328;
+    font-size: clamp(1.16rem, 2.1vw, 1.65rem);
+    line-height: 1.17;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+
+.offer-price {
+    color: #172328;
+    font-size: clamp(1.65rem, 2.8vw, 2.55rem);
+    font-weight: 700;
+    letter-spacing: -.06em;
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.offer-price small {
+    font-size: .43em;
+    letter-spacing: 0;
+    margin-right: 2px;
+}
+
+.offer-summary {
+    grid-column: 1 / -1;
+    max-width: 48ch;
+    margin: 0;
+    font-size: .97rem;
+    line-height: 1.5;
+}
+
+.offer-action {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    min-height: 44px;
+    padding: 9px 16px;
+    color: #fff;
+    background: #17282c;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .92rem;
+    line-height: 1.35;
+}
+
+.offer-action:hover,
+.offer-action:focus-visible {
+    color: #fff;
+    background: #29474c;
+}
+
+.offer-action:focus-visible,
+.guide-page a:focus-visible,
+.home-page .burger:focus-visible {
+    outline: 3px solid #076eb0;
+    outline-offset: 3px;
+}
+
+.guide-page {
+    margin: 0;
+    background: #f6f6ef;
+    color: #192b30;
+    font: 1.05rem/1.62 system-ui, sans-serif;
+}
+
+.guide-page * { box-sizing: border-box; }
+.guide-page a { color: #115863; text-underline-offset: .18em; }
+.guide-page header { background: #14272c; color: #e4ecec; padding: 32px 0 44px; }
+.guide-page header p { max-width: 62ch; margin: 1em 0 0; }
+.guide-page header a { color: #ffdf73; }
+.guide-brand { display: inline-block; margin-bottom: 15px; }
+.guide-page h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.guide-page main { max-width: 800px; padding: 10px 0 44px; }
+.guide-page section { padding: 22px 0; border-bottom: 1px solid #cdd7d4; }
+.guide-page section p { margin: .4em 0; }
+.guide-page h2 { font-size: clamp(1.25rem, 2.6vw, 1.65rem); line-height: 1.22; margin: 0 0 .5em; }
+.guide-page footer { background: #e7ece7; padding: 24px 0; }
+
+@media (max-width: 900px) {
+    .home-page .nav-links {
+        visibility: hidden;
+        height: auto;
+        max-height: calc(100dvh - 85px);
+        overflow-y: auto;
+        top: 85px;
+    }
+    .home-page .nav-links.active { visibility: visible; transform: none; right: 0; }
+    .home-page .floating-widget { position: static; align-items: center; margin: 0 auto 24px; }
+    .home-page .floating-widget .scroll-top-btn { display: none; }
+}
+
+@media (max-width: 680px) {
+    .business-offers {
+        padding: 24px 0 27px;
+        background-image: linear-gradient(100deg, rgba(16, 25, 30, .97), rgba(16, 25, 30, .72)),
+                          url("it-support-johor.webp");
+    }
+    .offer-grid { grid-template-columns: 1fr; gap: 12px; }
+    .offer-card { padding: 16px; gap: 8px 12px; }
+    .offer-summary { font-size: .9rem; line-height: 1.42; }
+    .business-offers h1 { font-size: clamp(1.95rem, 7.5vw, 2.65rem); }
+}

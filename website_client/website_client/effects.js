@@ -82,7 +82,7 @@
             orbit.appendChild(track);
         });
 
-        if (document.querySelector('.screen-greeter')) return;
+        if (document.body.dataset.greeting === 'off' || document.querySelector('.screen-greeter')) return;
 
         const greeter = document.createElement('div');
         greeter.className = 'screen-greeter';
