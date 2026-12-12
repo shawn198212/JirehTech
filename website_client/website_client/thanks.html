@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
     <title>Thank You | SHAN JIREH ENTERPRISE</title>
-    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="style.css?v=4-blue">
     <script defer src="effects.js?v=1.2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -56,17 +56,44 @@
     </style>
     <link rel="icon" type="image/jpeg" href="Logo.jpeg">
     <link rel="apple-touch-icon" href="Logo.jpeg">
+<link rel="stylesheet" href="jt-site.css?v=1">
 </head>
 
-<body>
+<body data-greeting="off">
+<div role="banner" id="je-top">
+    <div class="je-strip"><div class="je-bound">
+        <span>Johor Bahru, Malaysia</span><a href="tel:+60177611050">+60 17-761 1050</a><a href="mailto:nshan198212@gmail.com">nshan198212@gmail.com</a>
+    </div></div>
+    <div class="je-bound je-nav"><a class="je-brand" href="./" aria-label="Jireh-Tech home"><span class="je-mark"><img src="Logo.jpeg" width="64" alt=""></span><span>Jireh<span>-Tech</span><small>Shan Jireh Enterprise</small></span></a>
+        <button type="button" aria-controls="je-menu" aria-expanded="false" hidden><span aria-hidden="true">☰</span> Menu</button>
+        <nav id="je-menu" aria-label="Main navigation"><a href="./">Home</a>
+<a href="Services.html">Services</a>
+<a href="Packages.html">Packages</a>
+<a href="Portfolio.html">Portfolio</a>
+<a href="About.html">About</a>
+<a href="Contact.html">Contact</a>
+            <a class="je-chat" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20I%20would%20like%20to%20discuss%20">WhatsApp ↗</a>
+        </nav>
+    </div>
+</div>
+<script>
+(() => {
+    const toggle = document.querySelector('.je-nav button');
+    const menu = document.getElementById('je-menu');
+    function show(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('je-open',open);
+        toggle.querySelector('span').textContent = open ? '×' : '☰';
+    }
+    toggle.hidden = false;
+    toggle.addEventListener('click',()=>show(!menu.classList.contains('je-open')));
+    document.addEventListener('click',e=>{if(!toggle.contains(e.target))show(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('je-open')){show(false);toggle.focus()}});
+    document.addEventListener('focusin',e=>{if(!e.target.closest('.je-nav'))show(false)});
+})();
+</script>
 
-    <nav class="navbar">
-        <div class="container nav-container">
-            <div class="logo">
-                <div class="logo-main">SHAN JIREH ENTERPRISE</div>
-            </div>
-        </div>
-    </nav>
+    
 
     <section class="thank-you-section">
         <div class="thank-you-content">
@@ -78,6 +105,33 @@
         </div>
     </section>
 
+<footer id="je-base">
+    <div class="je-bound">
+        <div class="je-columns">
+            <div><a class="je-brand" href="./" aria-label="Jireh-Tech home"><span class="je-mark"><img src="Logo.jpeg" width="64" alt=""></span><span>Jireh<span>-Tech</span><small>Shan Jireh Enterprise</small></span></a><p>IT support, cloud services and network security for businesses in Johor Bahru.</p><a class="je-chat" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20I%20would%20like%20to%20discuss%20">Chat on WhatsApp ↗</a></div>
+            <nav aria-label="Footer navigation"><h2>Explore</h2><a href="./">Home</a>
+<a href="Services.html">Services</a>
+<a href="Packages.html">Packages</a>
+<a href="Portfolio.html">Portfolio</a>
+<a href="About.html">About</a>
+<a href="Contact.html">Contact</a></nav>
+            <div><h2>IT services</h2>
+                <a href="Services.html#managed-it">Managed IT support</a>
+                <a href="Services.html#network">Wi-Fi &amp; networks</a>
+                <a href="Services.html#cybersecurity">Firewall security</a>
+                <a href="Services.html#cloud-migration">Cloud migration</a>
+                <a href="Services.html#backup">Backup &amp; recovery</a>
+                <a href="Packages.html#cctv">CCTV &amp; alarms</a>
+            </div>
+            <div><h2>Get in touch</h2><address>Bandar Dato Onn<br>81100 Johor Bahru<br>Johor, Malaysia</address>
+                <a href="tel:+60177611050">+60 17-761 1050</a>
+                <a href="mailto:nshan198212@gmail.com">nshan198212@gmail.com</a>
+                <a href="Contact.html#contact">Map &amp; contact details →</a>
+            </div>
+        </div>
+        <div class="je-legal"><span>© 2026 Shan Jireh Enterprise <span>· EB-A2025082001277</span></span><a href="#je-top" id="scrollToTop">Back to top ↑</a></div>
+    </div>
+</footer>
 </body>
 
 </html>

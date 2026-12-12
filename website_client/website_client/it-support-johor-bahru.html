@@ -15,13 +15,46 @@
     <meta property="og:url" content="https://jireh-tech.my/it-support-johor-bahru.html">
     <meta property="og:image" content="https://jireh-tech.my/datacenter-hero.png">
     <link rel="icon" type="image/jpeg" href="Logo.jpeg">
-    <link rel="stylesheet" href="business-it.css?v=1">
+    <link rel="stylesheet" href="business-it.css?v=4-blue">
 <style>.guide-page details{border-bottom:1px solid #b3cbe2;padding:14px 0}.guide-page summary{color:#164e94;font-weight:700;cursor:pointer}.guide-page details ul{padding-left:20px}.guide-page details li{margin:10px 0}</style>
+<link rel="stylesheet" href="jt-site.css?v=1">
 </head>
-<body class="guide-page">
+<body class="guide-page" data-greeting="off">
+<div role="banner" id="je-top">
+    <div class="je-strip"><div class="je-bound">
+        <span>Johor Bahru, Malaysia</span><a href="tel:+60177611050">+60 17-761 1050</a><a href="mailto:nshan198212@gmail.com">nshan198212@gmail.com</a>
+    </div></div>
+    <div class="je-bound je-nav"><a class="je-brand" href="./" aria-label="Jireh-Tech home"><span class="je-mark"><img src="Logo.jpeg" width="64" alt=""></span><span>Jireh<span>-Tech</span><small>Shan Jireh Enterprise</small></span></a>
+        <button type="button" aria-controls="je-menu" aria-expanded="false" hidden><span aria-hidden="true">☰</span> Menu</button>
+        <nav id="je-menu" aria-label="Main navigation"><a href="./">Home</a>
+<a href="Services.html">Services</a>
+<a href="Packages.html">Packages</a>
+<a href="Portfolio.html">Portfolio</a>
+<a href="About.html">About</a>
+<a href="Contact.html">Contact</a>
+            <a class="je-chat" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20I%20would%20like%20to%20discuss%20">WhatsApp ↗</a>
+        </nav>
+    </div>
+</div>
+<script>
+(() => {
+    const toggle = document.querySelector('.je-nav button');
+    const menu = document.getElementById('je-menu');
+    function show(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('je-open',open);
+        toggle.querySelector('span').textContent = open ? '×' : '☰';
+    }
+    toggle.hidden = false;
+    toggle.addEventListener('click',()=>show(!menu.classList.contains('je-open')));
+    document.addEventListener('click',e=>{if(!toggle.contains(e.target))show(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('je-open')){show(false);toggle.focus()}});
+    document.addEventListener('focusin',e=>{if(!e.target.closest('.je-nav'))show(false)});
+})();
+</script>
     <header>
         <div class="guide-inner">
-            <a class="guide-brand" href="./">Jireh-Tech</a>
+            
             <h1>IT support for Johor Bahru businesses</h1>
             <p>Which service fits the problem? Use this guide to decide what to ask an engineer and what information to have ready.</p>
         </div>
@@ -59,13 +92,13 @@
         <section>
             <h2>Who can reach your office network?</h2>
             <p>If staff work remotely or several branches connect by VPN, start with the firewall rules, VPN accounts and endpoint protection. Tell us which sites are connected and whether you use a FortiGate or Sophos firewall. The RM299 Security Check covers these access and protection settings and gives you a list of fixes in priority order.</p>
-            <a href="./#security-check">View the RM299 Security Check</a>
+            <a href="Packages.html#security-check">View the RM299 Security Check</a>
         </section>
         <section>
             <h2>Does your AutoCount accounting database have a usable backup?</h2>
             <p>AutoCount Accounting installations that use Microsoft SQL Server have an account book, a database backup and a server that hosts the data. When you ask for help, tell us which version you run, when the last backup completed and whether the issue affects one PC or every user.</p>
             <p>Our RM399 AutoCount Database Security &amp; Cleanup package reviews SQL access, backup settings and obsolete files. We agree the cleanup scope with you before changing anything.</p>
-            <a href="./#autocount-security-cleanup">View the RM399 AutoCount package</a>
+            <a href="Packages.html#autocount-security-cleanup">View the RM399 AutoCount package</a>
         </section>
         <section>
             <h2>Is slow Wi-Fi affecting one area or the whole office?</h2>
@@ -89,8 +122,33 @@
             <a href="Contact.html#contact">Contact Jireh-Tech in Johor Bahru</a>
         </section>
     </main>
-    <footer>
-        <div class="guide-inner">Shan Jireh Enterprise · <a href="tel:+60177611050">+60 17-761 1050</a></div>
-    </footer>
+    
+<footer id="je-base">
+    <div class="je-bound">
+        <div class="je-columns">
+            <div><a class="je-brand" href="./" aria-label="Jireh-Tech home"><span class="je-mark"><img src="Logo.jpeg" width="64" alt=""></span><span>Jireh<span>-Tech</span><small>Shan Jireh Enterprise</small></span></a><p>IT support, cloud services and network security for businesses in Johor Bahru.</p><a class="je-chat" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20I%20would%20like%20to%20discuss%20">Chat on WhatsApp ↗</a></div>
+            <nav aria-label="Footer navigation"><h2>Explore</h2><a href="./">Home</a>
+<a href="Services.html">Services</a>
+<a href="Packages.html">Packages</a>
+<a href="Portfolio.html">Portfolio</a>
+<a href="About.html">About</a>
+<a href="Contact.html">Contact</a></nav>
+            <div><h2>IT services</h2>
+                <a href="Services.html#managed-it">Managed IT support</a>
+                <a href="Services.html#network">Wi-Fi &amp; networks</a>
+                <a href="Services.html#cybersecurity">Firewall security</a>
+                <a href="Services.html#cloud-migration">Cloud migration</a>
+                <a href="Services.html#backup">Backup &amp; recovery</a>
+                <a href="Packages.html#cctv">CCTV &amp; alarms</a>
+            </div>
+            <div><h2>Get in touch</h2><address>Bandar Dato Onn<br>81100 Johor Bahru<br>Johor, Malaysia</address>
+                <a href="tel:+60177611050">+60 17-761 1050</a>
+                <a href="mailto:nshan198212@gmail.com">nshan198212@gmail.com</a>
+                <a href="Contact.html#contact">Map &amp; contact details →</a>
+            </div>
+        </div>
+        <div class="je-legal"><span>© 2026 Shan Jireh Enterprise <span>· EB-A2025082001277</span></span><a href="#je-top" id="scrollToTop">Back to top ↑</a></div>
+    </div>
+</footer>
 </body>
 </html>
