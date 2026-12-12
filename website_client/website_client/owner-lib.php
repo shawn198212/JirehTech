@@ -69,30 +69,17 @@ function postText(string $key,int $limit): string {
     if (!is_string($value) || strlen($value)>$limit) stopPortal(422,'Check the length of your entry.');
     return trim($value);
 }
-function sendOwnerCode(): string {
-    $lock=fopen(vault().'/rate.lock','c');
-    if (!$lock || !flock($lock,LOCK_EX)) stopPortal(503,'Please try later.');
-    $now=time();
-    $times=array_values(array_filter(readData('rate.json'),fn($t)=>$t>$now-3600));
-    if (count($times)>=8 || (end($times)?:0)>$now-60) return 'Please wait before requesting another code. Limit of eight per hour.';
-    $times[]=$now;
-    writeData('rate.json',$times);
-    fclose($lock);
-    $code=(string)random_int(10000000,99999999);
-    if (!function_exists('mail') || !@mail('shan@jireh-tech.my','Jireh-Tech owner sign-in code',"Your code is $code. Enter it in the same browser within 10 minutes. Never share this code. If you did not request it, ignore this email.","From: Jireh-Tech <website@jireh-tech.my>")) return 'Email could not be sent. Please check hosting mail delivery.';
-    $_SESSION['challenge']=['hash'=>hash('sha256',$code),'until'=>$now+600,'left'=>5];
-    return 'Check your business inbox. Enter the eight-digit code here within 10 minutes.';
-}
-function verifyOwnerCode(string $value,string $password): bool {
-    $challenge=$_SESSION['challenge']??[];
-    if (($challenge['until']??0)<=time() || ($challenge['left']??0)<1) {unset($_SESSION['challenge']);return false;}
-    $_SESSION['challenge']['left']--;
-    if (!hash_equals($challenge['hash'],hash('sha256',$value))) {
-        if ($_SESSION['challenge']['left']===0) unset($_SESSION['challenge']);
-        return false;
-    }
-    $account=['hash'=>password_hash($password,PASSWORD_DEFAULT),'version'=>bin2hex(random_bytes(16))];
+const SETUP_DIGEST='7c5ebe30197c0109d384344d03e7b20631aadd1a0af46df818d44d04d7b60b01';
+const SETUP_UNTIL=1797252124;
+function createOwner(string $key,string $username,string $password): bool {
+    if ($username!=='shan'||time()>=SETUP_UNTIL||!hash_equals(SETUP_DIGEST,hash('sha256',$key))) return false;
+    if (strlen($password)<12 || strlen($password)>72 || str_contains($password,chr(0))) return false;
+    $lock=fopen(vault().'/login.lock','c');
+    if (!$lock || !flock($lock,LOCK_EX)) stopPortal(503,'Please try again.');
+    if (file_exists(vault().'/account.json')) return false;
+    $account=['username'=>'shan','hash'=>password_hash($password,PASSWORD_DEFAULT),'version'=>bin2hex(random_bytes(16))];
     writeData('account.json',$account);
+    writeData('failures.json',[]);
     return openOwner($account);
 }
 function openOwner(array $account): bool {

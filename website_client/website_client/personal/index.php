@@ -20,14 +20,10 @@ if (!$owner && $action==='login') {
     if (loginOwner(postText('username',60),(string)($_POST['password']??''))) jump();
     $msg='Sign-in failed. Check your details or wait ten minutes after repeated attempts.';
 }
-if (!$owner && $action==='request') {
-    $msg=postText('username',60)==='shan' ? sendOwnerCode() : 'Check your username.';
-}
 if (!$owner && $action==='setup') {
-    $pw=$_POST['password']??'';
-    if (!is_string($pw)||strlen($pw)<12||strlen($pw)>72||$pw!==($_POST['repeat']??null)) $msg='Enter matching passwords of 12 to 72 bytes.';
-    elseif (verifyOwnerCode(postText('code',12),$pw)) jump();
-    else $msg='Invalid or expired code. Request a new one if needed.';
+    $pw=$_POST['password']??null;
+    if (is_string($pw) && createOwner(postText('key',80),postText('username',60),$pw)) jump();
+    $msg='Setup failed. Reopen your private setup link and check the username and password length. If already registered, sign in below.';
 }
 if (!$owner && (isset($_GET['photo'])||isset($_GET['document']))) stopPortal(403,'Sign in first.');
 $types=['jpg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp'];
@@ -70,7 +66,7 @@ if ($owner && isset($_GET['document'])) {
     if (!$saved) stopPortal(404,'Document unavailable.');
     $view='document';
 }
-$welcome=!$owner && !readData('account.json');
+$canSetup=!$owner && !is_file(vault().'/account.json') && time()<SETUP_UNTIL;
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal | Jireh-Tech</title><link rel="stylesheet" href="personal.css"><link rel="icon" href="../Logo.jpeg"></head>
@@ -82,23 +78,12 @@ $welcome=!$owner && !readData('account.json');
 <?php endif ?>
 <?php if ($msg): ?><p class="notice" role="status"><?=h($msg)?></p><?php endif ?>
 <?php if (!$owner): ?>
-<small>JIREH-TECH · PERSONAL</small><h1><?= $welcome?'Set up your login':'Owner sign-in' ?></h1>
-<?php if (!$welcome): ?>
-<form method="post"><?php formKey('login') ?>
-<label>Username<input name="username" autocomplete="username" required></label>
+<small>JIREH-TECH · PERSONAL</small><h1 id="heading">Owner sign-in</h1>
+<form method="post" action="./" id="owner-login"><?php formKey('login') ?>
+<label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
 <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
 <button>Sign in</button></form>
-<?php endif ?>
-<?php if (isset($_SESSION['challenge'])): ?>
-<form method="post"><?php formKey('setup') ?>
-<label>Email code<input name="code" inputmode="numeric" pattern="[0-9]{8}" autocomplete="one-time-code" required></label>
-<label>New password · at least 12 characters<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
-<label>Confirm password<input type="password" name="repeat" autocomplete="new-password" minlength="12" maxlength="72" required></label>
-<button>Save password and sign in</button></form>
-<?php endif ?>
-<details <?= $welcome && !isset($_SESSION['challenge'])?'open':'' ?>><summary><?= $welcome?'Verify your email':'Reset password' ?></summary>
-<p>Enter your username to receive a one-time code at the registered business address.</p>
-<form method="post"><?php formKey('request') ?><label>Username<input name="username" autocomplete="username" required></label><button>Send email code</button></form></details>
+<?php if ($canSetup): ?><script src="setup.js" defer></script><?php endif ?>
 <?php elseif ($view==='photos'): ?>
 <small>PERSONAL · SHAN</small><h1>Private photos</h1>
 <form method="post" enctype="multipart/form-data"><?php formKey('upload') ?>

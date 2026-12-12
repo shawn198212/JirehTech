@@ -8,10 +8,12 @@ with tempfile.TemporaryDirectory() as tmp:
         else: shutil.copy(name,root/name)
     router=pathlib.Path(tmp)/'router.php'
     router.write_text("<?php $_SERVER['HTTPS']='on'; return false;")
-    sink=pathlib.Path(tmp)/'testmail'
-    sink.write_text('#!/bin/sh\ncat > '+tmp+'/mail\n')
-    sink.chmod(0o700)
-    proc=subprocess.Popen(['php','-d','sendmail_path='+str(sink),'-S','127.0.0.1:18079','-t',str(root),str(router)],cwd=root)
+    import hashlib
+    key=os.urandom(20).hex()
+    lib=root/'owner-lib.php'
+    source=re.sub("const SETUP_DIGEST='[a-f0-9]+';", "const SETUP_DIGEST='"+hashlib.sha256(key.encode()).hexdigest()+"';",lib.read_text())
+    lib.write_text(re.sub('const SETUP_UNTIL=[0-9]+;', 'const SETUP_UNTIL='+str(int(time.time())+600)+';',source))
+    proc=subprocess.Popen(['php','-S','127.0.0.1:18079','-t',str(root),str(router)],cwd=root)
     try:
         time.sleep(1)
         cookie=''
@@ -34,10 +36,15 @@ with tempfile.TemporaryDirectory() as tmp:
         assert req('/quotation.php')[0]==302
         assert req('/quotation-api.php',{})[0]==403
         csrf=token(req()[1])
-        assert req(data={'action':'request','csrf':csrf,'username':'shan'})[0]==200
-        code=re.search(r'code is (\d{8})',(pathlib.Path(tmp)/'mail').read_text()).group(1)
+        assert b'Send email code' not in req()[1]
         pw=os.urandom(16).hex()
-        assert req(data=dict(action='setup',csrf=csrf,code=code,password=pw,repeat=pw))[0]==303
+        setup=dict(action='setup',csrf=csrf,username='shan',password=pw)
+        assert req(data=setup)[0]==200
+        assert req(data=dict(setup,key='wrong'))[0]==200
+        assert req(data=dict(setup,key=key,username='other'))[0]==200
+        assert req(data=dict(setup,key=key))[0]==303
+        account=json.loads((pathlib.Path(tmp)/'.jireh-owner-v1'/'account.json').read_text())
+        assert account['username']=='shan' and account['hash']!=pw
         page=req()[1]
         assert b'Private photos' in page
         csrf=token(page)
@@ -54,6 +61,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert req(data=dict(action='logout',csrf=csrf))[0]==303
         assert req('/personal/?photo='+photo)[0]==403
         csrf=token(req()[1])
+        assert req(data=dict(setup,key=key,csrf=csrf,password=os.urandom(16).hex()))[0]==200
         assert req(data=dict(action='login',csrf=csrf,username='shan',password=pw))[0]==303
     finally:
         proc.terminate()

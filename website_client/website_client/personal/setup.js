@@ -1,0 +1,21 @@
+(() => {
+    const match = /^#setup=([a-f0-9]{40})$/.exec(location.hash);
+    if (!match) return;
+    history.replaceState(null, '', location.pathname);
+    const form = document.getElementById('owner-login');
+    const key = document.createElement('input');
+    key.type = 'hidden';
+    key.name = 'key';
+    key.value = match[1];
+    form.appendChild(key);
+    form.elements.namedItem('action').value = 'setup';
+    form.elements.username.value = 'shan';
+    form.elements.username.readOnly = true;
+    const password = form.elements.password;
+    password.autocomplete = 'new-password';
+    password.minLength = 12;
+    password.maxLength = 72;
+    password.placeholder = '12 or more characters';
+    document.getElementById('heading').textContent = 'Set your password';
+    form.querySelector('button').textContent = 'Save and sign in';
+})();
