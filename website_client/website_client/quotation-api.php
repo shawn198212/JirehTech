@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require __DIR__.'/owner-lib.php';
+requireOwner();
 require __DIR__ . '/quotation-lib.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

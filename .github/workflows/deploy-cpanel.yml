@@ -24,6 +24,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check private portal before publishing
+        working-directory: website_client/website_client
+        run: |
+          for file in personal/index.php owner-lib.php owner-save.php home-content.php quotation.php quotation-api.php; do
+            php -l "$file"
+          done
+          node --check quotation.js
+          python3 ../../.github/scripts/test_portal.py
+
       - name: Create quotation database and private configuration
         if: env.HOME_ONLY != 'true'
         continue-on-error: true
@@ -118,6 +127,8 @@ jobs:
         if: env.HOME_ONLY == 'true'
         run: |
           mkdir homepage
+          cp -r website_client/website_client/personal homepage/
+          cp website_client/website_client/{owner-lib.php,owner-save.php,home-content.php,quotation.php,quotation.js,quotation-api.php} homepage/
           cp website_client/website_client/{jt-site.css,jb-waterfront.webp,jt-art-0.webp,jt-art-1.webp,sitemap.xml,Portfolio.html,Contact.html,thanks.html,Packages.html,index.html,About.html,Services.html,style.css,business-it.css,it-support-johor-bahru.html} homepage/
 
       - name: Upload website using FTPS

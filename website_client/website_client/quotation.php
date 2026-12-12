@@ -1,11 +1,12 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/quotation-lib.php';
-$config = quotation_config();
-$dbConnected = quotation_db() instanceof PDO;
-$dbReady = $dbConnected && !empty($config['write_enabled']);
-$today = date('Y-m-d');
-$displayNumber = 'INV-' . date('Y-m') . ' 001';
+require __DIR__.'/owner-lib.php';
+requireOwner();
+$copy=$_GET['copy']??'';
+$saved=is_string($copy)&&preg_match('/^[0-9a-f]{32}$/D',$copy)?readData('doc-'.$copy.'.json'):[];
+$type=(($saved['type']??$_GET['type']??'')==='invoice')?'invoice':'quotation';
+$today=date('Y-m-d');
+$displayNumber=$saved['number']??'Draft';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -20,30 +21,24 @@ $displayNumber = 'INV-' . date('Y-m') . ' 001';
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="quotation-app">
-    <?php if (!$dbReady): ?>
-    <div class="setup-notice no-print">
-        The quotation page is ready for visual testing and PDF printing. MySQL saving will activate after the private database details are added.
-    </div>
-    <?php endif; ?>
+
 
     <main class="quotation-workspace">
         <aside class="quotation-editor no-print">
-            <h1>Quotation details</h1>
-            <p>Type your quotation information, review the A4 preview, then print.</p>
+            <a href="personal/?view=documents">← My documents</a><h1><?=ucfirst($type)?> details</h1>
+            <p>Save before printing to assign a document number. Saving creates a new copy.</p>
             <div class="quotation-toolbar-actions">
-                <span class="db-status <?= $dbReady ? 'ready' : 'demo' ?>">
-                <?= $dbConnected ? 'MySQL configured' : 'Preview mode' ?>
-                </span>
+                
                 <button type="button" class="q-btn secondary" id="new-quotation">New</button>
-                <button type="button" class="q-btn" id="save-quotation" <?= $dbReady ? '' : 'disabled' ?>>Save</button>
+                <button type="button" class="q-btn" id="save-quotation" >Save</button>
                 <button type="button" class="q-btn primary" id="print-quotation">Print / PDF</button>
             </div>
 
-            <label>Header and quotation details
+            <label>Document header
                 <textarea id="custom-header" rows="7" placeholder="Type your company name, quotation number, date, address or any other header information here"></textarea>
             </label>
-            <input type="hidden" id="quotation-date" value="<?= htmlspecialchars($today) ?>">
-            <input type="hidden" id="due-date" value="">
+            <input type="date" aria-label="Document date" id="quotation-date" value="<?= htmlspecialchars($today) ?>">
+            <input type="date" aria-label="Due date" id="due-date" value="">
             <div class="field-grid two">
                 <label>Customer / company
                     <input type="text" id="customer-name" placeholder="Customer or company name">
@@ -102,9 +97,9 @@ Please include the quotation number as the payment reference when making your ba
                     </div>
                 </header>
                 <div class="custom-document-header" id="preview-custom-header"></div>
-                <span id="preview-number" hidden><?= htmlspecialchars($displayNumber) ?></span>
-                <span id="preview-date" hidden></span>
-                <span id="preview-due" hidden></span>
+                <strong><?=strtoupper($type)?> · </strong><span id="preview-number"><?= htmlspecialchars($displayNumber) ?></span>
+                 · <span id="preview-date"></span>
+                 <span id="preview-due"></span>
 
                 <section class="bill-to">
                     <h3>BILL TO</h3>
@@ -136,7 +131,8 @@ Please include the quotation number as the payment reference when making your ba
             </article>
         </section>
     </main>
-    <script>window.QUOTATION_DB_READY = <?= $dbReady ? 'true' : 'false' ?>;</script>
-    <script src="quotation.js?v=1.3"></script>
+    <meta name="csrf" content="<?=h($_SESSION['csrf'])?>">
+    <div id="document-data" hidden data-type="<?=$type?>" data-record="<?=h(json_encode($saved))?>"></div>
+    <script src="quotation.js?v=owner1"></script>
 </body>
 </html>

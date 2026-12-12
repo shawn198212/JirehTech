@@ -2,7 +2,9 @@
   const $ = (id) => document.getElementById(id);
   const editor = $('item-editor');
   const money = (value) => `RM ${Number(value || 0).toFixed(2)}`;
-  const defaultItems = [['', '1', '0.00']];
+  const data = $('document-data').dataset;
+  const record = JSON.parse(data.record);
+  const defaultItems = record.items?.map(row=>[row.description,row.quantity,row.unit_price]) || [['','1','0.00']];
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,7 +17,7 @@
       <div class="item-row">
         <label>Quantity<input class="item-quantity" value="${escapeHtml(values[1])}"></label>
         <label>Unit price<input class="item-price" type="number" min="0" step="0.01" value="${values[2] === 'Included' ? '' : escapeHtml(values[2])}"></label>
-        <label>Display amount<input class="item-display" value="${escapeHtml(values[2])}"></label>
+        
       </div>`;
     card.querySelectorAll('input,textarea').forEach(input => input.addEventListener('input', update));
     card.querySelector('.item-remove').addEventListener('click', () => { card.remove(); update(); });
@@ -33,7 +35,7 @@
         description: card.querySelector('.item-description').value.trim(),
         quantity,
         unit_price: unitPrice,
-        display_amount: card.querySelector('.item-display').value.trim() || lineTotal.toFixed(2),
+        display_amount: lineTotal.toFixed(2),
         line_total: lineTotal
       };
     });
@@ -48,7 +50,7 @@
     const date = text('quotation-date');
     $('preview-custom-header').textContent = text('custom-header');
     $('preview-date').textContent = formatDate(date);
-    $('preview-due').textContent = text('due-date');
+    $('preview-due').textContent = text('due-date')?' · Due '+formatDate(text('due-date')):'';
     $('preview-customer').textContent = text('customer-name');
     $('preview-location').textContent = text('customer-location');
     $('preview-attention').textContent = text('attention');
@@ -69,7 +71,7 @@
   }
   function payload() {
     return {
-      quotation_date:text('quotation-date'), due_date:text('due-date'),
+      type:data.type, custom_header:text("custom-header"), quotation_date:text('quotation-date'), due_date:text('due-date'),
       customer_name:text('customer-name'), customer_location:text('customer-location'),
       attention:text('attention'), items:fields(), tax:Number($('tax').value || 0),
       work_completed:text('work-completed'), payment_notes:text('payment-notes'),
@@ -81,10 +83,10 @@
     const message = $('form-message');
     button.disabled = true; message.textContent = 'Saving…';
     try {
-      const response = await fetch('quotation-api.php', {
-        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload())
+      const response = await fetch('owner-save.php', {
+        method:'POST', headers:{'X-CSRF-Token':document.querySelector('meta[name=csrf]').content,'Content-Type':'application/json'}, body:JSON.stringify(payload())
       });
-      const result = await response.json();
+      if(!response.ok) throw new Error('Save failed. Check your session or sign in again.'); const result = await response.json();
       if (!result.ok) throw new Error(result.message || 'Save failed.');
       $('preview-number').textContent = result.quotation_no;
       message.textContent = `Saved as ${result.quotation_no}`;
@@ -92,14 +94,19 @@
     } catch (error) {
       message.textContent = error.message;
       message.style.color = '#fca5a5';
-    } finally { button.disabled = !window.QUOTATION_DB_READY; update(); }
+    } finally { button.disabled = false; update(); }
   }
   document.querySelectorAll('.quotation-editor input,.quotation-editor textarea,.quotation-editor select')
     .forEach(input => input.addEventListener('input', update));
   $('add-item').addEventListener('click', () => addItem());
   $('print-quotation').addEventListener('click', () => { update(); window.print(); });
   $('save-quotation').addEventListener('click', save);
-  $('new-quotation').addEventListener('click', () => window.location.reload());
+  $('new-quotation').addEventListener('click', () => window.location.assign('quotation.php?type='+data.type));
+  for(const [key,value] of Object.entries(record)){
+    const field=$(key.replaceAll('_','-'));
+    if(field && field.matches('input,textarea,select')) field.value=value;
+  }
   defaultItems.forEach(addItem);
+  document.querySelector('.quotation-editor').addEventListener('input',()=>{$('preview-number').textContent='Draft';update()});
   update();
 })();

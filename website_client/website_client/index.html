@@ -248,4 +248,21 @@
         <div class="je-legal"><span>© 2026 Shan Jireh Enterprise <span>Reg. No. EB-A2025082001277</span></span><a href="#je-top" id="scrollToTop">Back to top <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
     </div>
 </footer>
+<script>
+fetch('/home-content.php',{credentials:'omit',cache:'no-store'}).then(r=>r.json()).then(data=>{
+  const hero=document.querySelector('.je-view');
+  const title=hero.querySelector('h1');
+  if(data.title) title.firstChild.nodeValue=data.title+' ';
+  if(data.subtitle) title.querySelector('span').textContent=data.subtitle;
+  if(data.intro) hero.querySelector('p').textContent=data.intro;
+  if(data.promo){
+    const section=document.createElement('section');
+    section.className='je-bound je-band';
+    const name=document.createElement('h2'),detail=document.createElement('p'),link=document.createElement('a');
+    name.textContent=data.promo; detail.textContent=data.detail||'';
+    link.href='Contact.html'; link.className='je-action'; link.textContent='Ask about this offer →';
+    section.append(name,detail,link);hero.after(section);
+  }
+}).catch(()=>{});
+</script>
 </body></html>
