@@ -1,7 +1,7 @@
 .business-offers {
-    color: #f7f7f3;
-    background-color: #10191e;
-    background-image: linear-gradient(90deg, #10191e 4%, rgba(16, 25, 30, .92) 35%, rgba(16, 25, 30, .36) 100%),
+    color: #f7fbff;
+    background-color: #06172d;
+    background-image: linear-gradient(90deg, #06172d 4%, rgba(6, 23, 45, .92) 35%, rgba(6, 23, 45, .36) 100%),
                       url("it-support-johor.webp");
     background-position: center, center 45%;
     background-size: cover;
@@ -11,7 +11,7 @@
 
 .home-page .navbar {
     position: relative;
-    background: #10191e;
+    background: #06172d;
 }
 
 .home-page .burger {
@@ -21,7 +21,7 @@
 }
 
 .home-page .btn-contact {
-    color: #222019 !important;
+    color: #ffffff !important;
 }
 
 .offers-inner,
@@ -32,7 +32,7 @@
 
 .offer-location,
 .guide-brand {
-    color: #ffe071;
+    color: #91d1ff;
     font-size: .83rem;
     line-height: 1.4;
     font-weight: 700;
@@ -73,14 +73,14 @@
     gap: 12px 16px;
     padding: clamp(20px, 2.2vw, 32px);
     color: #1c282c;
-    background: #f7f7f1;
+    background: #f6faff;
     border: 1px solid rgba(255, 255, 255, .22);
     border-radius: 17px;
     scroll-margin-top: 20px;
 }
 
 .offer-card:first-child {
-    background: #ffdf73;
+    background: #91ceff;
 }
 
 .offer-card h2 {
@@ -126,7 +126,7 @@
     min-height: 44px;
     padding: 9px 16px;
     color: #fff;
-    background: #17282c;
+    background: #0e396d;
     border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
@@ -137,7 +137,7 @@
 .offer-action:hover,
 .offer-action:focus-visible {
     color: #fff;
-    background: #29474c;
+    background: #175ab2;
 }
 
 .offer-action:focus-visible,
@@ -149,7 +149,7 @@
 
 .guide-page {
     margin: 0;
-    background: #f6f6ef;
+    background: #eff6ff;
     color: #192b30;
     font: 1.05rem/1.62 system-ui, sans-serif;
 }
@@ -158,7 +158,7 @@
 .guide-page a { color: #115863; text-underline-offset: .18em; }
 .guide-page header { background: #14272c; color: #e4ecec; padding: 32px 0 44px; }
 .guide-page header p { max-width: 62ch; margin: 1em 0 0; }
-.guide-page header a { color: #ffdf73; }
+.guide-page header a { color: #91ceff; }
 .guide-brand { display: inline-block; margin-bottom: 15px; }
 .guide-page h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
 .guide-page main { max-width: 800px; padding: 10px 0 44px; }
@@ -181,7 +181,7 @@
 @media (max-width: 680px) {
     .business-offers {
         padding: 24px 0 27px;
-        background-image: linear-gradient(100deg, rgba(16, 25, 30, .97), rgba(16, 25, 30, .72)),
+        background-image: linear-gradient(100deg, rgba(6, 23, 45, .97), rgba(6, 23, 45, .72)),
                           url("it-support-johor.webp");
     }
     .offer-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -193,7 +193,7 @@
 .home-page .more-plans {
     display: inline-block;
     padding: 16px 0 6px;
-    color: #ffdf73;
+    color: #91ceff;
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -206,11 +206,11 @@
     align-self: flex-start;
     position: relative;
     z-index: 1;
-    color: #17282c;
-    background: #ffdf73;
+    color: #0e396d;
+    background: #91ceff;
 }
-#packages .offer-action:hover { background: #ffedaf; }
+#packages .offer-action:hover { background: #cbeaff; }
 #packages .service-options { margin-top: 26px; text-align: center; }
-#packages .service-options a { color: #ffdf73; text-decoration: underline; }
+#packages .service-options a { color: #91ceff; text-decoration: underline; }
 
 .home-page .floating-widget { position: static; align-items: center; margin: 0 auto 24px; }

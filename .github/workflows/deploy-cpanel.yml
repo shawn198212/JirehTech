@@ -118,7 +118,7 @@ jobs:
         if: env.HOME_ONLY == 'true'
         run: |
           mkdir homepage
-          cp website_client/website_client/{index.html,About.html,business-it.css,it-support-johor-bahru.html} homepage/
+          cp website_client/website_client/{index.html,About.html,Services.html,style.css,business-it.css,it-support-johor-bahru.html} homepage/
 
       - name: Upload website using FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
