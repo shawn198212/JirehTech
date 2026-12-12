@@ -176,8 +176,6 @@
         top: 85px;
     }
     .home-page .nav-links.active { visibility: visible; transform: none; right: 0; }
-    .home-page .floating-widget { position: static; align-items: center; margin: 0 auto 24px; }
-    .home-page .floating-widget .scroll-top-btn { display: none; }
 }
 
 @media (max-width: 680px) {
@@ -191,3 +189,28 @@
     .offer-summary { font-size: .9rem; line-height: 1.42; }
     .business-offers h1 { font-size: clamp(1.95rem, 7.5vw, 2.65rem); }
 }
+
+.home-page .more-plans {
+    display: inline-block;
+    padding: 16px 0 6px;
+    color: #ffdf73;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+#packages { scroll-margin-top: 16px; }
+#packages .skill-category-card { display: flex; flex-direction: column; min-width: 0; }
+#packages .skill-bullets { margin-bottom: 22px; }
+#packages .offer-action {
+    margin-top: auto;
+    align-self: flex-start;
+    position: relative;
+    z-index: 1;
+    color: #17282c;
+    background: #ffdf73;
+}
+#packages .offer-action:hover { background: #ffedaf; }
+#packages .service-options { margin-top: 26px; text-align: center; }
+#packages .service-options a { color: #ffdf73; text-decoration: underline; }
+
+.home-page .floating-widget { position: static; align-items: center; margin: 0 auto 24px; }

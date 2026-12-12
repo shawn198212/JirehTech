@@ -17,12 +17,15 @@ jobs:
   deploy:
     name: Upload production website
     runs-on: ubuntu-latest
+    env:
+      HOME_ONLY: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Publish homepage only') }}
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Create quotation database and private configuration
+        if: env.HOME_ONLY != 'true'
         continue-on-error: true
         env:
           CPANEL_API_HOST: ${{ secrets.CPANEL_API_HOST || secrets.PANEL_API_HOST }}
@@ -111,6 +114,12 @@ jobs:
             );
           '
 
+      - name: Stage homepage and package styles
+        if: env.HOME_ONLY == 'true'
+        run: |
+          mkdir homepage
+          cp website_client/website_client/{index.html,business-it.css} homepage/
+
       - name: Upload website using FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
@@ -119,7 +128,8 @@ jobs:
           password: ${{ secrets.CPANEL_FTP_PASSWORD }}
           protocol: ftps
           port: 21
-          local-dir: ./website_client/website_client/
+          local-dir: ${{ env.HOME_ONLY == 'true' && './homepage/' || './website_client/website_client/' }}
+          state-name: ${{ env.HOME_ONLY == 'true' && '.homepage-sync-state.json' || '.ftp-deploy-sync-state.json' }}
           server-dir: ${{ vars.CPANEL_SERVER_DIR }}
           exclude: |
             **/.git*
@@ -129,6 +139,7 @@ jobs:
             **/README.md
 
       - name: Remove obsolete website files
+        if: env.HOME_ONLY != 'true'
         env:
           CPANEL_FTP_SERVER: ${{ secrets.CPANEL_FTP_SERVER }}
           CPANEL_FTP_USERNAME: ${{ secrets.CPANEL_FTP_USERNAME }}

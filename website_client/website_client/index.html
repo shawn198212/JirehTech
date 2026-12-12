@@ -422,7 +422,7 @@
 
         /* loading screen fine */
     </style>
-    <link rel="stylesheet" href="business-it.css?v=1">
+    <link rel="stylesheet" href="business-it.css?v=2">
     <link rel="icon" type="image/jpeg" href="Logo.jpeg">
     <link rel="apple-touch-icon" href="Logo.jpeg">
 </head>
@@ -482,55 +482,85 @@
                         </a>
                     </article>
                 </div>
+                <a class="more-plans" href="#packages">View 6 more IT packages ↓</a>
             </div>
         </section>
 
-        <!-- skill categories -->
-        <section class="section skill-categories" id="skills">
-            <div class="container">
+        <section class="section skill-categories" id="skills" aria-labelledby="plan-title">
+            <div class="container" id="packages">
                 <div class="skills-heading">
-                    <span class="skills-kicker">IN-DEMAND CAPABILITIES</span>
-                    <h2>Modern IT Skills That Protect Growth</h2>
-                    <p>Practical expertise for companies modernizing infrastructure, strengthening cyber resilience, and moving workloads confidently in either direction.</p>
+                    <h2 id="plan-title">Business IT service packages</h2>
+                    <p>Choose a package and tell us your location and how many devices or users you have. We’ll confirm the scope and price on WhatsApp before work begins.</p>
                 </div>
                 <div class="skill-category-grid">
-                    <article class="skill-category-card">
-                        <div class="skill-number">01</div><div class="card-icon"><i class="fas fa-shield-halved"></i></div>
-                        <h3>Cybersecurity & Business Risk Analysis</h3>
-                        <p>Turn technical weaknesses into a clear, prioritized protection plan for management.</p>
-                        <ul class="skill-bullets"><li>Security posture and gap assessment</li><li>Vulnerability, exposure, and risk analysis</li><li>Sophos XGS, XDR, endpoint, and Zero Trust</li></ul>
+                    <article class="skill-category-card" id="backup-restore">
+                        <div class="card-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                        <h3>Backup &amp; Restore Test</h3>
+                        <p>Can you recover a file from yesterday? Test a real backup and see how long recovery takes.</p>
+                        <ul class="skill-bullets">
+                            <li>Synology or Acronis backup review</li>
+                            <li>Restore a sample to a separate location</li>
+                            <li>Recovery time and test results in writing</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20Backup%20%26%20Restore%20Test.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for Backup &amp; Restore Test">Request a quote</a>
                     </article>
-                    <article class="skill-category-card">
-                        <div class="skill-number">02</div><div class="card-icon"><i class="fas fa-cloud-arrow-up"></i></div>
-                        <h3>Two-Way Cloud Migration</h3>
-                        <p>Move the right workloads to the right platform—without locking the business into one direction.</p>
-                        <ul class="skill-bullets"><li>On-premises to Azure and Microsoft 365</li><li>Cloud-to-on-premises repatriation</li><li>Hybrid cloud architecture and workload placement</li></ul>
+                    <article class="skill-category-card" id="firewall-vpn">
+                        <div class="card-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+                        <h3>Firewall &amp; VPN Review</h3>
+                        <p>Check who can connect to your office and which firewall rules still serve a purpose.</p>
+                        <ul class="skill-bullets">
+                            <li>FortiGate or Sophos XGS policy review</li>
+                            <li>Remote access and branch VPN checks</li>
+                            <li>Prioritised fixes and a change plan</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20Firewall%20%26%20VPN%20Review.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for Firewall &amp; VPN Review">Request a quote</a>
                     </article>
-                    <article class="skill-category-card">
-                        <div class="skill-number">03</div><div class="card-icon"><i class="fas fa-server"></i></div>
-                        <h3>Infrastructure Modernization</h3>
-                        <p>Replace fragile legacy systems with a fast, scalable, and supportable technology foundation.</p>
-                        <ul class="skill-bullets"><li>Windows Server and Active Directory</li><li>VMware and Hyper-V transformation</li><li>High availability, storage, and capacity planning</li></ul>
+                    <article class="skill-category-card" id="office-wifi">
+                        <div class="card-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
+                        <h3>Office Wi-Fi &amp; VLAN Setup</h3>
+                        <p>Separate staff, guest and CCTV traffic and find weak spots in your Wi-Fi coverage.</p>
+                        <ul class="skill-bullets">
+                            <li>TP-Link Omada coverage review</li>
+                            <li>Wi-Fi and switch configuration</li>
+                            <li>Connection tests and a network map</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20Office%20Wi-Fi%20%26%20VLAN%20Setup.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for Office Wi-Fi &amp; VLAN Setup">Request a quote</a>
                     </article>
-                    <article class="skill-category-card">
-                        <div class="skill-number">04</div><div class="card-icon"><i class="fas fa-user-lock"></i></div>
-                        <h3>Identity & Modern Workplace Security</h3>
-                        <p>Protect the new perimeter—people, accounts, devices, and business data wherever work happens.</p>
-                        <ul class="skill-bullets"><li>Microsoft Entra ID and identity governance</li><li>MFA, Conditional Access, and least privilege</li><li>Microsoft 365 security and device control</li></ul>
+                    <article class="skill-category-card" id="windows-server">
+                        <div class="card-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
+                        <h3>Windows Server &amp; Active Directory</h3>
+                        <p>Resolve recurring sign-in problems and bring staff access up to date.</p>
+                        <ul class="skill-bullets">
+                            <li>Domain replication and DNS checks</li>
+                            <li>Inactive account and admin access review</li>
+                            <li>Group Policy and patching plan</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20Windows%20Server%20%26%20Active%20Directory.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for Windows Server &amp; Active Directory">Request a quote</a>
                     </article>
-                    <article class="skill-category-card">
-                        <div class="skill-number">05</div><div class="card-icon"><i class="fas fa-database"></i></div>
-                        <h3>Cyber Resilience & Recovery</h3>
-                        <p>Design recovery before disruption, so ransomware or hardware failure becomes a short pause—not a crisis.</p>
-                        <ul class="skill-bullets"><li>Immutable and air-gapped backup strategy</li><li>Synology and Microsoft 365 protection</li><li>Business continuity and recovery testing</li></ul>
+                    <article class="skill-category-card" id="virtualisation">
+                        <div class="card-icon"><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i></div>
+                        <h3>Hyper-V &amp; VMware Migration</h3>
+                        <p>Plan a server move around your business hours and know how to roll back.</p>
+                        <ul class="skill-bullets">
+                            <li>VM inventory and storage sizing</li>
+                            <li>Cluster and failover readiness checks</li>
+                            <li>Migration schedule and rollback steps</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20Hyper-V%20%26%20VMware%20Migration.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for Hyper-V &amp; VMware Migration">Request a quote</a>
                     </article>
-                    <article class="skill-category-card">
-                        <div class="skill-number">06</div><div class="card-icon"><i class="fas fa-network-wired"></i></div>
-                        <h3>Secure Network & Managed Operations</h3>
-                        <p>Keep every office, cloud, and remote user connected through proactive, security-led operations.</p>
-                        <ul class="skill-bullets"><li>LAN, WAN, VLAN, VPN, Wi-Fi, and SD-WAN</li><li>24/7 monitoring and rapid incident response</li><li>Johor-based Remote Hands and JS-SEZ support</li></ul>
+                    <article class="skill-category-card" id="microsoft-365">
+                        <div class="card-icon"><i class="fas fa-user-lock" aria-hidden="true"></i></div>
+                        <h3>Microsoft 365 Account Security</h3>
+                        <p>Reduce the risk of email account takeovers and remove outdated access.</p>
+                        <ul class="skill-bullets">
+                            <li>Microsoft Entra ID sign-in review</li>
+                            <li>Admin roles and MFA coverage checks</li>
+                            <li>Phased rollout plan for staff</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20Microsoft%20365%20Account%20Security.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for Microsoft 365 Account Security">Request a quote</a>
                     </article>
                 </div>
+                <p class="service-options"><a href="Services.html">Explore managed IT, cloud migration and on-site support →</a></p>
             </div>
         </section>
 
