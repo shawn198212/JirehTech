@@ -73,13 +73,24 @@ const SETUP_DIGEST='7c5ebe30197c0109d384344d03e7b20631aadd1a0af46df818d44d04d7b6
 const SETUP_UNTIL=1797252124;
 function createOwner(string $key,string $username,string $password): bool {
     if ($username!=='shan'||time()>=SETUP_UNTIL||!hash_equals(SETUP_DIGEST,hash('sha256',$key))) return false;
-    if (strlen($password)<12 || strlen($password)>72 || str_contains($password,chr(0))) return false;
+    if (strlen($password)<10 || strlen($password)>72 || str_contains($password,chr(0))) return false;
     $lock=fopen(vault().'/login.lock','c');
     if (!$lock || !flock($lock,LOCK_EX)) stopPortal(503,'Please try again.');
     if (file_exists(vault().'/account.json')) return false;
     $account=['username'=>'shan','hash'=>password_hash($password,PASSWORD_DEFAULT),'version'=>bin2hex(random_bytes(16))];
     writeData('account.json',$account);
     writeData('failures.json',[]);
+    return openOwner($account);
+}
+function changeOwnerPassword(string $current,string $next): bool {
+    if (strlen($next)<12 || strlen($next)>72 || str_contains($next,chr(0)) || $current===$next) return false;
+    $lock=fopen(vault().'/login.lock','c');
+    if (!$lock || !flock($lock,LOCK_EX)) stopPortal(503,'Try later.');
+    $account=readData('account.json');
+    if (($account['version']??'')!==$_SESSION['owner'] || !password_verify($current,$account['hash'])) return false;
+    $account['hash']=password_hash($next,PASSWORD_DEFAULT);
+    $account['version']=bin2hex(random_bytes(16));
+    writeData('account.json',$account);
     return openOwner($account);
 }
 function openOwner(array $account): bool {

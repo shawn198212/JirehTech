@@ -58,6 +58,10 @@ with tempfile.TemporaryDirectory() as tmp:
         assert req('/personal/?x=1',upload.replace(b'--sample\r\n',b'--sample\r\nContent-Disposition: form-data; name="action"\r\n\r\nupload\r\n--sample\r\n',1),{'Content-Type':'multipart/form-data; boundary=sample','X-CSRF-Token':csrf})[0]==303
         photo=re.search(rb'\?photo=([a-z0-9.]+)',req()[1]).group(1).decode()
         assert req('/personal/?photo='+photo)[1]==png
+        old=pw
+        pw=os.urandom(16).hex()
+        assert req(data=dict(action='password',csrf=csrf,current=old,next=pw,repeat=pw))[0]==303
+        csrf=token(req()[1])
         assert req(data=dict(action='logout',csrf=csrf))[0]==303
         assert req('/personal/?photo='+photo)[0]==403
         csrf=token(req()[1])

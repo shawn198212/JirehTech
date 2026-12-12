@@ -13,9 +13,9 @@
     form.elements.username.readOnly = true;
     const password = form.elements.password;
     password.autocomplete = 'new-password';
-    password.minLength = 12;
+    password.minLength = 10;
     password.maxLength = 72;
-    password.placeholder = '12 or more characters';
+    password.placeholder = '10 or more characters';
     document.getElementById('heading').textContent = 'Set your password';
     form.querySelector('button').textContent = 'Save and sign in';
 })();

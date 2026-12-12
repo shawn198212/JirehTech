@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require dirname(__DIR__).'/owner-lib.php';
 startOwner();
+
 function jump(string $to='./'): never {header('Location: '.$to,true,303);exit;}
 function formKey(string $action): void {
     echo '<input type="hidden" name="action" value="'.h($action).'"><input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';
@@ -23,7 +24,16 @@ if (!$owner && $action==='login') {
 if (!$owner && $action==='setup') {
     $pw=$_POST['password']??null;
     if (is_string($pw) && createOwner(postText('key',80),postText('username',60),$pw)) jump();
-    $msg='Setup failed. Reopen your private setup link and check the username and password length. If already registered, sign in below.';
+    $msg='Setup failed. Reopen the private setup link or sign in if already registered.';
+}
+if ($owner && $action==='password') {
+    $old=$_POST['current']??null;
+    $new=$_POST['next']??null;
+    if (is_string($old) && is_string($new) && $new===($_POST['repeat']??null) && changeOwnerPassword($old,$new)) {
+        $_SESSION['notice']='Password changed.';
+        jump();
+    }
+    $msg='Check your current password and enter a different matching password of 12 to 72 bytes.';
 }
 if (!$owner && (isset($_GET['photo'])||isset($_GET['document']))) stopPortal(403,'Sign in first.');
 $types=['jpg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp'];
@@ -74,7 +84,7 @@ $canSetup=!$owner && !is_file(vault().'/account.json') && time()<SETUP_UNTIL;
 <?php if ($owner): ?><form method="post"><?php formKey('logout') ?><button>Sign out</button></form><?php else: ?><a href="../">Back to site</a><?php endif ?></header>
 <main class="<?= $owner?'desk':'entry' ?>">
 <?php if ($owner): ?>
-<nav><a href="./">Photos</a><a href="?view=website">Website</a><a href="?view=documents">Documents</a></nav>
+<nav><a href="./">Photos</a><a href="?view=website">Website</a><a href="?view=documents">Documents</a><a href="?view=password">Change password</a></nav>
 <?php endif ?>
 <?php if ($msg): ?><p class="notice" role="status"><?=h($msg)?></p><?php endif ?>
 <?php if (!$owner): ?>
@@ -83,7 +93,14 @@ $canSetup=!$owner && !is_file(vault().'/account.json') && time()<SETUP_UNTIL;
 <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
 <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
 <button>Sign in</button></form>
-<?php if ($canSetup): ?><script src="setup.js" defer></script><?php endif ?>
+<?php if ($canSetup): ?><script src="setup.js?v=2" defer></script><?php endif ?>
+<?php elseif ($view==='password'): ?>
+<h1>Change password</h1>
+<form method="post"><?php formKey('password') ?>
+<label>Current password<input name="current" type="password" autocomplete="current-password" required></label>
+<label>New password · 12 or more characters<input name="next" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></label>
+<label>Confirm new password<input name="repeat" type="password" minlength="12" maxlength="72" autocomplete="new-password" required></label>
+<button>Save password</button></form>
 <?php elseif ($view==='photos'): ?>
 <small>PERSONAL · SHAN</small><h1>Private photos</h1>
 <form method="post" enctype="multipart/form-data"><?php formKey('upload') ?>
