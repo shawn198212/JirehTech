@@ -21,17 +21,6 @@
 #je-top .je-chat,#je-base .je-chat,#je-home .je-action{display:inline-block;background:#115cca;color:white;border-radius:9px;padding:12px 19px;font-size:.91rem;font-weight:600}
 #je-top .je-chat:hover,#je-base .je-chat:hover,#je-home .je-action:hover{background:#08479f}
 .je-nav button{display:none;color:#123666;border:1px solid #cbdaf0;background:white;padding:10px 13px;border-radius:9px;font:600 .9rem/1.5 Poppins,Arial,sans-serif}
-#je-base{padding:0;background:#061933;color:#ccdbef;border-top:4px solid #2478ed}
-.je-columns{display:grid;grid-template-columns:1.45fr .75fr 1fr 1.12fr;gap:36px;padding:54px 0;font-size:.9rem}
-.je-columns>*{min-width:0}
-#je-base .je-brand{color:white}
-#je-base .je-brand span span{color:#77bcff}
-#je-base h2{color:white;font-size:1rem;font-weight:600;line-height:1.5;margin:0 0 14px;letter-spacing:normal}
-#je-base p,#je-base address{max-width:31ch;font:inherit;margin:14px 0;line-height:1.72;color:#bdd1ec}
-#je-base .je-columns a:not(.je-brand,.je-chat){display:block;width:fit-content;padding:5px 0;overflow-wrap:anywhere;max-width:100%}
-#je-base a:not(.je-chat,.je-brand):hover,.je-strip a:hover{text-decoration:underline;color:#92d4ff}
-.je-legal{border-top:1px solid #294362;padding:20px 0;font-size:.8rem;flex-wrap:wrap;gap:12px}
-#je-base #scrollToTop{display:inline-block;position:static;opacity:1;visibility:visible;color:#fff;transform:none}
 #je-home{background:white;color:#0b2549}
 .je-view{background:linear-gradient(90deg,#021334ee,#05183999 43%,transparent 75%),url("jb-waterfront.webp") center right/cover no-repeat #021331;color:white;padding:clamp(58px,6vw,106px) 0}
 #je-home h1,#je-home h2{line-height:1.1;letter-spacing:-.045em;font-weight:700;margin:12px 0;color:inherit}
@@ -69,7 +58,7 @@ body .thank-you-section{height:auto;min-height:58vh;color:#12345a}
 #je-menu{width:100%;display:grid;gap:0;padding:4px 0 16px}
 .je-nav button:not([hidden])+#je-menu:not(.je-open){display:none}
 #je-menu .je-chat{margin-top:12px;text-align:center}
-.je-columns,.je-paths{grid-template-columns:1fr 1fr}
+.je-paths{grid-template-columns:1fr 1fr}
 .je-work .je-bound{gap:28px}
 }
 @media(max-width:700px){
@@ -82,11 +71,65 @@ body .thank-you-section{height:auto;min-height:58vh;color:#12345a}
 .je-paths b{padding:12px;font-size:.9rem;line-height:1.4}
 .je-work .je-bound,.je-prices{grid-template-columns:1fr}
 .je-photos{order:2}
-.je-columns{grid-template-columns:.9fr 1.1fr;gap:26px 12px;padding-block:34px;font-size:.86rem}
-.je-columns>:first-child,.je-columns>:last-child{grid-column:1/-1}
-.je-legal span span{display:block}
+
 .je-mark{transform:scale(.9)}
 #je-top .je-brand{font-size:1.35rem;gap:6px}
 #je-top .je-brand small{font-size:.52rem}
 }
-@media(max-width:365px){.je-columns,.je-paths{grid-template-columns:1fr}.je-nav button{padding:10px}.je-prices a{flex-wrap:wrap}}
+@media(max-width:365px){.je-paths{grid-template-columns:1fr}.je-nav button{padding:10px}.je-prices a{flex-wrap:wrap}}
+
+/* Shared company footer */
+#je-base{background:#06152b;color:#c7d6eb;padding:0;position:relative;isolation:isolate}
+#je-base .jf-banner{background:linear-gradient(90deg,#071c40 0%,#0c3471aa 42%,#021738aa 72%,#051936 100%),url("jb-waterfront.webp") center 60%/cover no-repeat;border-block:1px solid #6eb4ff45}
+#je-base .jf-banner .je-bound,#je-base .jf-actions,#je-base .jf-actions a,#je-base address a,#je-base #scrollToTop{display:flex;align-items:center}
+#je-base .jf-banner .je-bound{justify-content:space-between;padding:30px 0;gap:24px}
+#je-base .je-brand{color:white;font-size:1.78rem;gap:14px}
+#je-base .je-brand small{color:#dcEaff;font-size:.65rem;letter-spacing:.12em}
+#je-base .je-brand span span{color:#88ccff}
+#je-base .je-mark{border-radius:50%;box-shadow:0 0 0 1px #b9dafe50,0 4px 16px #00112b50}
+#je-base svg{flex:none}
+#je-base .jf-actions{gap:12px}
+#je-base .jf-actions a{background:#061933df;border:1px solid #88b7e9;border-radius:9px;padding:0 18px;min-height:48px;gap:10px;font-weight:600;color:white;font-size:.94rem;justify-content:center}
+#je-base .jf-actions a:last-child{background:#eaf5ff;color:#0c3975;border-color:#eaf5ff}
+#je-base .jf-actions a:hover{color:#fff;background:#155bc5}
+#je-base .jf-directory{display:grid;grid-template-columns:1.65fr .95fr 2.18fr 1fr;gap:clamp(20px,3vw,42px);padding:38px 0 32px;font-size:.91rem}
+#je-base .jf-directory>*{min-width:0}
+#je-base h2{font:600 .78rem/1.5 Poppins,Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#91c9ff;margin:0 0 12px}
+#je-base .jf-services div{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+#je-base .jf-directory a{display:block;width:fit-content;padding:6px 0;max-width:100%;color:#dbe6f6}
+#je-base address{font:inherit;margin:0}
+#je-base address a{display:flex;align-items:flex-start;gap:12px;overflow-wrap:anywhere}
+#je-base address svg{margin-top:2px;color:#8fc5ff}
+#je-base .je-legal{border-top:1px solid #273a52;padding:14px 0;gap:12px;color:#a5bad4;font-size:.8rem}
+#je-base .je-legal span span{margin-left:18px}
+#je-base #scrollToTop{color:#e5f1ff;gap:8px;padding:10px 0;position:static;opacity:1;visibility:visible;transform:none;white-space:nowrap}
+#je-base #scrollToTop svg{width:16px}
+#je-base .jf-directory a:hover,#je-base #scrollToTop:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1050px){
+#je-base .jf-directory{grid-template-columns:1.5fr 1fr 1.15fr 1fr;gap:22px;font-size:.88rem}
+#je-base .jf-services div{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+#je-base .jf-directory{grid-template-columns:1fr 1fr;gap:24px 18px}
+#je-base .jf-services div{grid-template-columns:1fr 1fr}
+#je-base .jf-services{grid-row:2;grid-column:1/-1}
+#je-base .jf-office{grid-column:1/-1}
+#je-base .jf-office address{display:flex;gap:14px 28px;flex-wrap:wrap}
+#je-base .jf-directory a{padding:9px 0}
+#je-base .je-legal span span{margin:0;display:block}
+}
+@media(max-width:700px){
+#je-base .jf-banner .je-bound{flex-direction:column;align-items:flex-start;padding:26px 0;gap:20px}
+#je-base .jf-actions{width:100%;gap:8px}
+#je-base .jf-actions a{flex:auto;gap:6px;padding:0 8px;font-size:clamp(.77rem,3.5vw,.9rem)}
+#je-base .jf-directory{padding:26px 0;gap:20px 12px}
+#je-base .jf-office address{display:block}
+#je-base .jf-services div{column-gap:12px}
+#je-base .jf-services{padding-block:18px;border-block:1px solid #273a52}
+#je-base h2{margin-bottom:6px}
+#je-base .je-legal{font-size:.74rem;flex-wrap:wrap}
+}
+@media(max-width:365px){
+#je-base .jf-actions{flex-direction:column;align-items:stretch}
+#je-base .jf-directory{font-size:.81rem}
+}
