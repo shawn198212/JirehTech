@@ -435,9 +435,24 @@
     <link rel="icon" type="image/jpeg" href="Logo.jpeg">
     <link rel="apple-touch-icon" href="Logo.jpeg">
     <style>
-        .security-jump { display:inline-block; padding:12px 0; color:#ffdf73; font-weight:700; text-underline-offset:4px }
-        .security-jump:hover { color:white }
-        #cctv { margin:38px 0 18px; color:white; font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.2; scroll-margin-top:24px }
+        #packages .skill-category-card { animation:none; opacity:1; transform:none; min-width:0; overflow-wrap:anywhere; display:flex; flex-direction:column; align-items:flex-start }
+        #packages .skill-bullets { margin-bottom:20px }
+        #packages .offer-action { margin-top:auto; position:relative; z-index:1 }
+        #packages .skill-category-card::after { pointer-events:none }
+        .quick-offers { display:flex; flex-wrap:wrap; gap:6px 18px; margin:16px 0 22px }
+        .quick-offers a { color:#ffe071; font-size:.9rem; font-weight:600; padding:6px 0; text-decoration:underline; text-underline-offset:4px }
+        .quick-offers a:hover { color:white }
+        .it-heading { margin:36px 0 0; color:white; font-size:clamp(1.5rem,3vw,2.2rem); line-height:1.2 }
+        #cctv, .site-package { scroll-margin-top:20px }
+        #tp-link { background:#ffdf73; border-color:#ffbf00 }
+        #tp-link strong { font-size:2.4rem; letter-spacing:-.045em }
+        #tp-link a { background:#17282c; color:white }
+        @media(max-width:600px) {
+            .business-offers { padding-top:22px }
+            .quick-offers { gap:0 14px; margin:10px 0 14px }
+            .quick-offers a { font-size:.8rem; padding:9px 0 }
+            #cctv .site-package { padding:18px; gap:10px }
+        }
         .site-packages { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:18px; max-width:1000px }
         .site-package { display:flex; flex-direction:column; align-items:flex-start; gap:14px; background:#fff; color:#17282c; border-radius:17px; padding:24px; border-top:6px solid #06aaa6 }
         #hikvision { border-color:#df4349 }
@@ -485,9 +500,36 @@
         <section class="business-offers" id="home" aria-labelledby="offer-title">
             <div class="offers-inner">
                 <p class="offer-location">Jireh-Tech · Johor Bahru</p>
-                <h1 id="offer-title">IT security, CCTV &amp; alarms</h1>
-                <p class="offer-intro">Book a security check, protect your AutoCount data or arrange CCTV and alarm installation in Johor Bahru.</p>
-                <a class="security-jump" href="#cctv">CCTV bundles &amp; alarm systems ↓</a>
+                <h1 id="offer-title">CCTV &amp; alarm installation</h1>
+                <p class="offer-intro">For homes, shops and offices across Johor Bahru. Send us your area on WhatsApp for an installation quote.</p>
+                <div class="quick-offers" aria-label="Jump to an offer">
+                    <a href="#packages">All 12 business IT packages ↓</a>
+                    <a href="#hikvision">Hikvision</a>
+                    <a href="#alarm-system">Alarm systems</a>
+                    <a href="#security-check">RM299 Security Check</a>
+                    <a href="#autocount-security-cleanup">RM399 AutoCount</a>
+                </div>
+                <div class="site-packages" id="cctv">
+                    <article id="tp-link" class="site-package">
+                        <h3><i aria-hidden="true" class="fas fa-video"></i> TP-Link CCTV bundle</h3>
+                        <strong>RM1,199</strong>
+                        <p>4 cameras + 1 four-channel NVR. Equipment only. Installation is quoted separately.</p>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20I%20am%20interested%20in%20the%20RM1%2C199%20TP-Link%20four-camera%20bundle.%20Please%20quote%20installation%20separately.%20My%20area%20is%20"><i class="fab fa-whatsapp" aria-hidden="true"></i>Ask about TP-Link</a>
+                    </article>
+                    <article id="hikvision" class="site-package">
+                        <h3><i aria-hidden="true" class="fas fa-video"></i> Hikvision CCTV</h3>
+                        <strong>Get a quote</strong>
+                        <p>4 cameras + 1 four-channel NVR. Tell us which areas you want to cover for a price including installation.</p>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20Please%20quote%20the%20Hikvision%20four-camera%20bundle%20with%20a%204-channel%20NVR%20and%20installation.%20My%20area%20is%20"><i class="fab fa-whatsapp" aria-hidden="true"></i>Get a Hikvision quote</a>
+                    </article>
+                    <article id="alarm-system" class="site-package">
+                        <h3><i aria-hidden="true" class="fas fa-bell"></i> Alarm systems</h3>
+                        <strong>Get a quote</strong>
+                        <p>How many doors and windows need protection? Send us the count for a quote that includes installation.</p>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20Please%20quote%20an%20alarm%20system%20with%20installation.%20My%20area%20is%20"><i class="fab fa-whatsapp" aria-hidden="true"></i>Get an alarm quote</a>
+                    </article>
+                </div>
+                <h2 class="it-heading">IT security &amp; AutoCount services</h2>
                 <div class="offer-grid">
                     <article class="offer-card" id="security-check">
                         <h2>Security Check</h2>
@@ -515,38 +557,83 @@
                         </a>
                     </article>
                 </div>
-                <h2 id="cctv">CCTV sales &amp; alarm installation in Johor Bahru</h2>
-                <div class="site-packages">
-                    <article id="tp-link" class="site-package">
-                        <h3><i aria-hidden="true" class="fas fa-video"></i> TP-Link CCTV</h3>
-                        <strong>RM1,199</strong>
-                        <p>Four cameras and one 4-channel NVR. RM1,199 covers equipment. Ask for a separate installation quote for your location.</p>
-                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20I%20am%20interested%20in%20the%20RM1%2C199%20TP-Link%20four-camera%20bundle.%20Please%20quote%20installation%20separately.%20My%20area%20is%20"><i class="fab fa-whatsapp" aria-hidden="true"></i>Enquire about TP-Link</a>
-                    </article>
-                    <article id="hikvision" class="site-package">
-                        <h3><i aria-hidden="true" class="fas fa-video"></i> Hikvision CCTV</h3>
-                        <strong>Get a quote</strong>
-                        <p>Four cameras and one 4-channel NVR. Tell us where you need coverage so we can quote the equipment and installation together.</p>
-                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20Please%20quote%20the%20Hikvision%20four-camera%20bundle%20with%20a%204-channel%20NVR%20and%20installation.%20My%20area%20is%20"><i class="fab fa-whatsapp" aria-hidden="true"></i>Get a Hikvision quote</a>
-                    </article>
-                    <article id="alarm-system" class="site-package">
-                        <h3><i aria-hidden="true" class="fas fa-bell"></i> Alarm systems</h3>
-                        <strong>Get a quote</strong>
-                        <p>For homes, shops and offices. Tell us how many doors and windows you want to cover for a tailored alarm installation quote.</p>
-                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20Please%20quote%20an%20alarm%20system%20with%20installation.%20My%20area%20is%20"><i class="fab fa-whatsapp" aria-hidden="true"></i>Get an alarm quote</a>
-                    </article>
-                </div>
-                <a class="more-plans" href="#packages">View 6 more IT packages ↓</a>
+                <a class="more-plans" href="#packages">View 12 business IT packages ↓</a>
             </div>
         </section>
 
         <section class="section skill-categories" id="skills" aria-labelledby="plan-title">
             <div class="container" id="packages">
                 <div class="skills-heading">
-                    <h2 id="plan-title">Business IT service packages</h2>
+                    <h2 id="plan-title">12 business IT packages</h2>
                     <p>Choose a package and tell us your location and how many devices or users you have. We’ll confirm the scope and price on WhatsApp before work begins.</p>
                 </div>
                 <div class="skill-category-grid">
+                    <article class="skill-category-card" id="monthly-it">
+                        <div class="card-icon"><i class="fas fa-headset" aria-hidden="true"></i></div>
+                        <h3>Monthly IT Support</h3>
+                        <p>Give your staff one place to report computer, printer and network problems.</p>
+                        <ul class="skill-bullets">
+                            <li>Remote helpdesk support</li>
+                            <li>Scheduled maintenance visits</li>
+                            <li>Monthly issue and action report</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20Monthly%20IT%20Support.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for Monthly IT Support">Request a quote</a>
+                    </article>
+                    <article class="skill-category-card" id="office-setup">
+                        <div class="card-icon"><i class="fas fa-building" aria-hidden="true"></i></div>
+                        <h3>New Office IT Setup</h3>
+                        <p>Get your team connected before moving day.</p>
+                        <ul class="skill-bullets">
+                            <li>Plan network points and Wi-Fi coverage</li>
+                            <li>Set up PCs, shared printers and internet access</li>
+                            <li>Test connections and hand over a network map</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20New%20Office%20IT%20Setup.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for New Office IT Setup">Request a quote</a>
+                    </article>
+                    <article class="skill-category-card" id="endpoint">
+                        <div class="card-icon"><i class="fas fa-laptop" aria-hidden="true"></i></div>
+                        <h3>PC Security &amp; Patch Management</h3>
+                        <p>Find office computers missing updates or antivirus protection.</p>
+                        <ul class="skill-bullets">
+                            <li>Windows update and firewall checks</li>
+                            <li>Sophos or Defender health review</li>
+                            <li>Test changes on one PC before rollout</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20PC%20Security%20%26%20Patch%20Management.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for PC Security &amp; Patch Management">Request a quote</a>
+                    </article>
+                    <article class="skill-category-card" id="nas">
+                        <div class="card-icon"><i class="fas fa-hard-drive" aria-hidden="true"></i></div>
+                        <h3>NAS &amp; Shared Folders</h3>
+                        <p>Bring scattered files together and give each department the access it needs.</p>
+                        <ul class="skill-bullets">
+                            <li>Synology storage and capacity planning</li>
+                            <li>Department folders and permissions</li>
+                            <li>Snapshot setup on supported models</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20NAS%20%26%20Shared%20Folders.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for NAS &amp; Shared Folders">Request a quote</a>
+                    </article>
+                    <article class="skill-category-card" id="sql-health">
+                        <div class="card-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                        <h3>SQL Server Performance Check</h3>
+                        <p>Find out why reports take too long or accounting screens freeze.</p>
+                        <ul class="skill-bullets">
+                            <li>Review slow queries and blocking</li>
+                            <li>Check memory and disk usage</li>
+                            <li>Get recommended fixes in priority order</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20SQL%20Server%20Performance%20Check.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for SQL Server Performance Check">Request a quote</a>
+                    </article>
+                    <article class="skill-category-card" id="ups-power">
+                        <div class="card-icon"><i class="fas fa-plug" aria-hidden="true"></i></div>
+                        <h3>UPS &amp; Server Shutdown Setup</h3>
+                        <p>Plan how your servers shut down during a power cut.</p>
+                        <ul class="skill-bullets">
+                            <li>Review UPS load and battery status</li>
+                            <li>Configure PowerChute on compatible systems</li>
+                            <li>Agree on a shutdown order and test window</li>
+                        </ul>
+                        <a class="offer-action" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20please%20quote%20for%20UPS%20%26%20Server%20Shutdown%20Setup.%20My%20location%20is%20" aria-label="Request a quote on WhatsApp for UPS &amp; Server Shutdown Setup">Request a quote</a>
+                    </article>
                     <article class="skill-category-card" id="backup-restore">
                         <div class="card-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
                         <h3>Backup &amp; Restore Test</h3>
