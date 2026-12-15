@@ -87,7 +87,7 @@
                 <div class="contact-info">
                     <div class="cyber-tag" style="font-size: .8rem; margin-bottom: 20px;"><span class="blink">●</span>
                         JOHOR BAHRU</div>
-                    <h1 class="ultra-title" style="font-size: 2.8rem; margin-bottom: 20px;">Contact Jireh-Tech</h1>
+                    <h1 class="ultra-title" style="font-size: 2.8rem; margin-bottom: 20px;">Contact Jireh-Tech</h1><p><a href="/it-support-calculator.html" data-quote-calculator>Estimate monthly IT support costs</a></p>
                     <p class="lead-text" style="font-size: 1.1rem; margin-bottom: 40px;">Ready to secure your
                         infrastructure? Connect with the SHAN JIREH ENTERPRISE network today.</p>
 
@@ -192,14 +192,6 @@
     </div>
 </footer>
 <script src="script.js"></script>
-<script>
-document.addEventListener('click',function(e){
- const a=e.target.closest('a[href^="https://wa.me/"]');
- if(!a)return;
- const info={page_path:location.pathname,link_label:a.getAttribute('aria-label')||a.textContent.trim().slice(0,70)};
- if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',info);
- else (window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_click',...info});
-});
-</script></body>
+<script src="/enquiry-events.js" defer></script></body>
 
 </html>
