@@ -135,7 +135,7 @@ body.svc {background:#041330}
     </div></div>
     <section id="solutions" class="sv-width">
         <div class="sv-tools"><h2>What do you need help with?</h2><input type="search" aria-label="Search services" placeholder="Search Microsoft 365, NAS, VPN…" hidden></div>
-        <div class="sv-bar" role="group" aria-label="Filter services" hidden><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Support</button><button type="button" aria-pressed="false">Networks</button><button type="button" aria-pressed="false">Cloud</button><button type="button" aria-pressed="false">Recovery</button><button type="button" aria-pressed="false">Security</button><button type="button" aria-pressed="false">Servers</button><button type="button" aria-pressed="false">CCTV &amp; alarms</button></div>
+        <div class="sv-bar" role="group" aria-label="Filter services" hidden><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Support</button><button type="button" aria-pressed="false">Networks</button><button type="button" aria-pressed="false">Cloud</button><button type="button" aria-pressed="false">Recovery</button><button type="button" aria-pressed="false">Security</button><button type="button" aria-pressed="false" id="servers">Servers</button><button type="button" aria-pressed="false">CCTV &amp; alarms</button></div>
         <p class="sv-note"><strong aria-live="polite">24 services</strong> · We confirm scope before work starts. Service fees exclude hardware, licences and cloud usage.</p>
         <div class="sv-grid">
             <article id="managed-it" data-category="Support">
@@ -495,10 +495,20 @@ body.svc {background:#041330}
         }
         panel.querySelector('[aria-live]').textContent = count ? count + (count === 1 ? ' service' : ' services') : 'No matches. Try another word or select All';
     }
-    buttons.forEach(button => button.addEventListener('click', () => { search.value=''; filter(button); }));
-    search.addEventListener('input', () => filter(buttons[0]));
+    function syncSection(button) {
+        if (button.id === 'servers') history.replaceState(null,'','#servers');
+        else if (location.hash === '#servers') history.replaceState(null,'','#solutions');
+    }
+    buttons.forEach(button => button.addEventListener('click', () => { search.value=''; filter(button); syncSection(button); }));
+    search.addEventListener('input', () => { filter(buttons[0]); syncSection(buttons[0]); });
     search.hidden = bar.hidden = false;
     function followLink() {
+        if (location.hash === '#servers') {
+            search.value = '';
+            filter(document.getElementById('servers'));
+            panel.scrollIntoView();
+            return;
+        }
         const target = document.getElementById(location.hash.slice(1));
         if (target && target.closest('article') && target.closest('article').hidden) {
             search.value = '';

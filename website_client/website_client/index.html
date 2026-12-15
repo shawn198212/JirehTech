@@ -74,15 +74,46 @@
     window.addEventListener('hashchange',followPackage);
 })();
 </script><link rel="stylesheet" href="jt-site.css?v=2">
-</head><body data-greeting="off">
+<style>
+#je-top .mobile-server{display:none}
+#je-menu .service-nav{position:relative}
+#je-menu summary{cursor:pointer;list-style:none;padding:12px 0}
+#je-menu summary::-webkit-details-marker{display:none}
+#je-menu summary::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 3px 9px}
+#je-menu details[open] summary{color:#105ac9}
+#je-menu details[open] summary::after{transform:rotate(225deg);margin-bottom:0}
+#je-menu .sub-links{position:absolute;top:100%;left:-16px;width:270px;background:white;border:1px solid #dae5f5;box-shadow:0 14px 36px #10244125;border-radius:14px;padding:7px;z-index:3}
+#je-menu .sub-links a:not(.je-chat){display:block;padding:10px 12px;border-radius:8px;box-shadow:none}
+#je-menu .sub-links a:hover{background:#eef5ff}
+@media(min-width:1001px) and (max-width:1180px){#je-menu{gap:13px;font-size:14px}.je-nav{gap:8px}}
+@media(max-width:1000px){
+#je-top .mobile-server{display:block;margin-left:auto;margin-right:8px;color:#105ac9;background:#edf5ff;border-radius:9px;padding:10px 12px;font-weight:600;font-size:14px}
+#je-menu .desktop-server{display:none}
+#je-menu .sub-links{position:static;width:100%;box-shadow:none;background:#f4f8fe}
+}
+@media(max-width:430px){#je-top .je-brand{font-size:18px;gap:5px}#je-top .je-brand small{font-size:7px}#je-top .mobile-server,.je-nav button:not([hidden]){font-size:13px;padding:9px 7px}}
+@media(max-width:355px){#je-top .je-mark{display:none}}
+</style></head><body data-greeting="off">
 <div role="banner" id="je-top">
     <div class="je-strip"><div class="je-bound">
         <span>Johor Bahru, Malaysia</span><a href="tel:+60177611050">+60 17-761 1050</a><a href="mailto:shan@jireh-tech.my">shan@jireh-tech.my</a>
     </div></div>
     <div class="je-bound je-nav"><a class="je-brand" href="./" aria-label="Jireh-Tech home"><span class="je-mark"><img src="Logo.jpeg" width="64" alt=""></span><span>Jireh<span>-Tech</span><small>Shan Jireh Enterprise</small></span></a>
+        <a class="mobile-server" href="Services.html#servers">Servers</a>
         <button type="button" aria-controls="je-menu" aria-expanded="false" hidden><span aria-hidden="true">☰</span> Menu</button>
         <nav id="je-menu" aria-label="Main navigation"><a href="./" aria-current="page">Home</a>
-<a href="Services.html">Services</a>
+<details class="service-nav"><summary>Services</summary>
+<div class="sub-links">
+<a href="Services.html">All services</a>
+<a href="Services.html#servers">Server services</a>
+<a href="Services.html#managed-it">Managed IT support</a>
+<a href="Services.html#network">Office networks</a>
+<a href="Services.html#cloud">Microsoft 365</a>
+<a href="Services.html#cybersecurity">Firewall security</a>
+<a href="Services.html#backup">Backup &amp; recovery</a>
+<a href="cctv-johor-bahru.html">CCTV &amp; alarms</a>
+</div></details>
+<a class="desktop-server" href="Services.html#servers">Servers</a>
 <a href="Packages.html">Packages</a>
 <a href="Portfolio.html">Portfolio</a>
 <a href="About.html">About</a>
@@ -95,16 +126,18 @@
 (() => {
     const toggle = document.querySelector('.je-nav button');
     const menu = document.getElementById('je-menu');
+    const sub = menu.querySelector('details');
     function show(open) {
+        if (!open) sub.open = false;
         toggle.setAttribute('aria-expanded', String(open));
         menu.classList.toggle('je-open',open);
         toggle.querySelector('span').textContent = open ? '×' : '☰';
     }
     toggle.hidden = false;
     toggle.addEventListener('click',()=>show(!menu.classList.contains('je-open')));
-    document.addEventListener('click',e=>{if(!toggle.contains(e.target))show(false)});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('je-open')){show(false);toggle.focus()}});
-    document.addEventListener('focusin',e=>{if(!e.target.closest('.je-nav'))show(false)});
+    document.addEventListener('click',e=>{if(!sub.contains(e.target))sub.open=false; if(!toggle.contains(e.target) && !menu.contains(e.target))show(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && sub.open){sub.open=false;sub.querySelector('summary').focus();return} if(e.key==='Escape' && menu.classList.contains('je-open')){show(false);toggle.focus()}});
+    document.addEventListener('focusin',e=>{if(!sub.contains(e.target))sub.open=false; if(!e.target.closest('.je-nav'))show(false)});
 })();
 </script><main id="je-home">
     <section class="je-view" id="home">
