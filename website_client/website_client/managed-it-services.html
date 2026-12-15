@@ -27,15 +27,31 @@
 #je-menu .jt-languages [aria-current],.jt-local-nav .jt-languages [aria-current]{background:#e7f1ff;color:#074f9e;font-weight:700}
 @media(min-width:1001px) and (max-width:1240px){#je-menu{gap:9px;font-size:13px}.je-nav{gap:9px}}
 </style>
+<style>
+#je-top .jt-home-language{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#je-top .jt-home-language>a{font-size:.9rem;font-weight:600}
+#je-top .jt-languages a{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:32px;padding:3px 5px;border-radius:6px;font-size:.8rem}
+#je-top .jt-languages a:hover{background:#edf5ff;color:#074f9e}
+#je-top .jt-languages [aria-current]{background:#e7f1ff;color:#074f9e;font-weight:700}
+@media(max-width:1000px){
+#je-top .jt-home-language{order:1;width:100%;padding:4px 0 10px}
+#je-menu{order:2}
+}
+@media(min-width:1001px) and (max-width:1240px){
+#je-top .jt-home-language{gap:6px}
+#je-top .jt-languages{gap:3px}
+}
+</style>
 </head><body data-greeting="off">
 <div role="banner" id="je-top">
     <div class="je-strip"><div class="je-bound">
         <span>Johor Bahru, Malaysia</span><a href="tel:+60177611050">+60 17-761 1050</a><a href="mailto:shan@jireh-tech.my">shan@jireh-tech.my</a>
     </div></div>
     <div class="je-bound je-nav"><a class="je-brand" href="./" aria-label="Jireh-Tech home"><span class="je-mark"><img src="Logo.jpeg" width="64" alt=""></span><span>Jireh<span>-Tech</span><small>Shan Jireh Enterprise</small></span></a>
+        <div class="jt-home-language"><a href="./">Home</a><span class="jt-languages" role="group" aria-label="Language"><a href="/managed-it-services.html" lang="en-MY" hreflang="en-MY" aria-label="English" aria-current="true">EN</a> <a href="/ms/perkhidmatan-it-terurus.html" lang="ms-MY" hreflang="ms-MY" aria-label="Bahasa Melayu">BM</a> <a href="/zh/managed-it-services.html" lang="zh-Hans-MY" hreflang="zh-Hans-MY" aria-label="简体中文">中文</a></span></div>
         <a class="mobile-services" href="Services.html">Services</a>
         <button type="button" aria-controls="je-menu" aria-expanded="false" hidden><span aria-hidden="true">☰</span> Menu</button>
-        <nav id="je-menu" aria-label="Main navigation"><div class="jt-home-language"><a href="./">Home</a><span class="jt-languages" role="group" aria-label="Language"><a href="/managed-it-services.html" lang="en-MY" hreflang="en-MY" aria-label="English" aria-current="true">EN</a> <a href="/ms/perkhidmatan-it-terurus.html" lang="ms-MY" hreflang="ms-MY" aria-label="Bahasa Melayu">BM</a> <a href="/zh/managed-it-services.html" lang="zh-Hans-MY" hreflang="zh-Hans-MY" aria-label="简体中文">中文</a></span></div>
+        <nav id="je-menu" aria-label="Main navigation">
 <details class="service-nav"><summary>Services</summary>
 <div class="sub-links">
 <a href="Services.html">All services</a>
