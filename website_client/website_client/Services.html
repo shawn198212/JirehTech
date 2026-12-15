@@ -80,7 +80,7 @@ body.svc {background:#041330}
 @media(max-width:620px){#services .sv-grid {grid-template-columns:minmax(0,1fr)}#services button{font-size:.81rem;padding:9px 12px}}
 </style>
 <link rel="stylesheet" href="jt-site.css?v=2">
-</head>
+<style>.jt-guide{font:400 16px/1.65 Poppins,Arial,sans-serif;color:#112e51;background:white;text-align:left}.jt-guide section{padding:clamp(30px,5vw,64px) 0}.jt-guide h1,.jt-guide h2,.jt-guide h3{line-height:1.2;margin:0 0 16px;font-weight:700;color:inherit;letter-spacing:-.025em}.jt-guide h1{font-size:clamp(32px,5vw,60px);max-width:23ch}.jt-guide h2{font-size:clamp(24px,3vw,36px)}.jt-guide h3{font-size:21px}.jt-guide p{margin:0 0 18px;max-width:68ch}.jt-guide .lead{background:linear-gradient(115deg,#051b39,#094a88);color:white}.jt-guide .lead p{font-size:18px}.jt-guide .ask{background:#ffce57;color:#082040;display:inline-block;padding:12px 19px;border-radius:8px;font-weight:600;text-decoration:none}.jt-guide .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}.jt-guide article{border-top:3px solid #1373cf;padding-top:18px}.jt-guide small{display:block;font-weight:600;margin-bottom:14px;letter-spacing:.09em}.jt-guide .pale{background:#eef6ff}.jt-guide a{color:#0856a3;text-underline-offset:4px}.jt-guide .lead a:not(.ask){color:white}.jt-guide .grid a{font-weight:600}</style></head>
 
 <body class="svc" data-greeting="off">
 <div role="banner" id="je-top">
@@ -284,7 +284,7 @@ body.svc {background:#041330}
             </article>
         </div>
     </section>
-</main>
+<div class="jt-guide"><section><div class="je-bound"><h2>IT support by workplace</h2><div class="grid"><article><h3>Factories &amp; warehouses</h3><p>For a Pasir Gudang factory or a Senai warehouse, mark scanner routes and shift changes on your floor plan so we can plan <a href="office-wifi-installation.html">Wi-Fi coverage</a> and maintenance windows.</p></article><article><h3>Accounting offices</h3><p>Schedule <a href="autocount-server-support.html">AutoCount server checks</a> around month-end closing. Agree on a sample report to verify after a test restore.</p></article><article><h3>Johor branches</h3><p>If your head office is in Singapore, arrange <a href="it-outsourcing-jb.html">local IT support</a> with a named approver, a site contact and a handover to your regional team.</p></article></div></div></section><section class="pale"><div class="je-bound"><h2>Explore IT services</h2><div class="grid"><a href="managed-it-services.html">Managed IT services</a><a href="it-outsourcing-jb.html">IT outsourcing</a><a href="server-maintenance.html">Server maintenance</a><a href="network-installation.html">Office network installation</a><a href="fortigate-support.html">FortiGate firewall support</a><a href="sophos-support.html">Sophos firewall support</a><a href="autocount-server-support.html">AutoCount server support</a><a href="microsoft-365-support.html">Microsoft 365 support</a><a href="azure-cloud-migration.html">Azure cloud migration</a><a href="hyper-v-virtualization.html">Hyper-V virtualisation</a><a href="active-directory-support.html">Active Directory support</a><a href="acronis-cloud-backup.html">Acronis cloud backup</a><a href="ransomware-recovery.html">Ransomware recovery planning</a><a href="office-wifi-installation.html">Office Wi-Fi installation</a><a href="it-support-johor-bahru.html">IT support guide</a><a href="cctv-johor-bahru.html">CCTV &amp; alarms</a></div></div></section></div></main>
 <script>
 (() => {
     const panel = document.querySelector('#solutions');
@@ -572,5 +572,13 @@ body.svc {background:#041330}
 </footer>
 <script src="script.js"></script>
 
-</body>
+<script>
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href^="https://wa.me/"]');
+ if(!a)return;
+ const info={page_path:location.pathname,link_label:a.getAttribute('aria-label')||a.textContent.trim().slice(0,70)};
+ if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',info);
+ else (window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_click',...info});
+});
+</script></body>
 </html>

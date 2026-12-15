@@ -1,11 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jireh-tech.my/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://jireh-tech.my/About.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://jireh-tech.my/About.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jireh-tech.my/Services.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://jireh-tech.my/Portfolio.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://jireh-tech.my/Contact.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jireh-tech.my/Portfolio.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://jireh-tech.my/Contact.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://jireh-tech.my/it-support-johor-bahru.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://jireh-tech.my/Packages.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://jireh-tech.my/cctv-johor-bahru.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/managed-it-services.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/it-outsourcing-jb.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/server-maintenance.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/network-installation.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/fortigate-support.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/sophos-support.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/autocount-server-support.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/microsoft-365-support.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/azure-cloud-migration.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/hyper-v-virtualization.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/active-directory-support.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/acronis-cloud-backup.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/ransomware-recovery.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://jireh-tech.my/office-wifi-installation.html</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>

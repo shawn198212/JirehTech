@@ -179,5 +179,13 @@
         <div class="je-legal"><span>© 2026 Shan Jireh Enterprise <span>Reg. No. EB-A2025082001277</span></span><a href="#je-top" id="scrollToTop">Back to top <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
     </div>
 </footer>
-</body>
+<script>
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href^="https://wa.me/"]');
+ if(!a)return;
+ const info={page_path:location.pathname,link_label:a.getAttribute('aria-label')||a.textContent.trim().slice(0,70)};
+ if(typeof window.gtag==='function')window.gtag('event','whatsapp_click',info);
+ else (window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_click',...info});
+});
+</script></body>
 </html>
