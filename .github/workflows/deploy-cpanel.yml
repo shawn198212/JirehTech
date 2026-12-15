@@ -129,7 +129,7 @@ jobs:
           mkdir homepage
           cp -r website_client/website_client/personal homepage/
           cp website_client/website_client/{owner-lib.php,owner-save.php,home-content.php,quotation.php,quotation.js,quotation-api.php} homepage/
-          cp website_client/website_client/{jt-site.css,jb-waterfront.webp,jt-art-0.webp,jt-art-1.webp,sitemap.xml,Portfolio.html,Contact.html,thanks.html,Packages.html,index.html,About.html,Services.html,style.css,business-it.css,it-support-johor-bahru.html} homepage/
+          cp website_client/website_client/{jt-site.css,jb-waterfront.webp,jt-art-0.webp,jt-art-1.webp,sitemap.xml,Portfolio.html,Contact.html,thanks.html,Packages.html,index.html,About.html,Services.html,style.css,business-it.css,it-support-johor-bahru.html,cctv-johor-bahru.html} homepage/
 
       - name: Upload website using FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
