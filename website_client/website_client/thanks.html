@@ -57,41 +57,12 @@
     <link rel="icon" type="image/jpeg" href="Logo.jpeg">
     <link rel="apple-touch-icon" href="Logo.jpeg">
 <link rel="stylesheet" href="jt-site.css?v=2">
+<style id="jt-global-header-style">#je-top.jt-global{position:sticky;top:0;z-index:999;background:#fff;color:#102441;text-align:left;box-shadow:0 3px 14px #18365c18;font:500 15px/1.4 Arial,sans-serif}#je-top.jt-global *{box-sizing:border-box}#je-top.jt-global a{color:inherit;text-decoration:none}#je-top.jt-global a:focus-visible,#je-top.jt-global summary:focus-visible{outline:2px solid #1466c9;outline-offset:3px}#je-top .jt-global-width{width:min(94%,1200px);margin-inline:auto}#je-top .jt-global-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}#je-top .jt-global-brand{display:flex;align-items:center;font-weight:800;font-size:clamp(17px,2.3vw,25px);gap:9px;white-space:nowrap}#je-top .jt-global-brand img{display:block;width:42px;height:42px;object-fit:contain;border-radius:8px}#je-top .jt-global-brand b{color:#135ec1}#je-top .jt-global-brand small{display:block;font-size:10px;font-weight:500;color:#536a86;letter-spacing:.025em}#je-top .jt-global-lang{display:flex;align-items:center;gap:3px;white-space:nowrap;border:1px solid #cbd8e8;border-radius:9px;padding:3px;background:#f1f6fd}#je-top .jt-global-lang a{font-size:13px;padding:7px 9px;border-radius:6px;line-height:1.15}#je-top .jt-global-lang a[aria-current]{background:#115cca;color:#fff;font-weight:700}#je-top .jt-global-nav{border-top:1px solid #e2eaf5;display:flex;align-items:center;gap:clamp(8px,2vw,24px);flex-wrap:wrap;min-height:46px;padding:0 0 5px}#je-top .jt-global-nav>a,#je-top .jt-global-service>a{display:block;padding:10px 4px;font-weight:600;font-size:14px;line-height:1.25;white-space:nowrap}#je-top .jt-global-nav a[aria-current=page]{color:#125cb7;box-shadow:inset 0 -3px #125cb7}#je-top .jt-global-service{display:flex;align-items:center;gap:1px;position:relative}#je-top .jt-global-service details{position:static}#je-top .jt-global-service summary{cursor:pointer;padding:8px 5px;list-style:none;font-weight:700;font-size:12px}#je-top .jt-global-service summary::-webkit-details-marker{display:none}#je-top .jt-global-subnav{position:absolute;left:0;top:100%;background:#fff;border:1px solid #d6e2f0;border-radius:9px;box-shadow:0 8px 24px #132f4c30;width:min(280px,80vw);max-height:55vh;overflow:auto;z-index:1000;padding:6px}#je-top .jt-global-subnav a{display:block;padding:10px;border-radius:6px}#je-top .jt-global-subnav a:hover{background:#e8f1ff;color:#125cb7}#je-top .jt-global-wa{margin-left:auto;background:#105ebc;color:white!important;border-radius:7px;padding:9px 14px!important}#je-top .jt-global-nav a:hover{color:#125cb7}#je-top .jt-global-nav a.jt-global-wa:hover{background:#08479f;color:white}@media(max-width:680px){#je-top .jt-global-top{padding:8px 0}#je-top .jt-global-brand img{width:34px;height:34px}#je-top .jt-global-lang a{padding:7px 5px;font-size:12px}#je-top .jt-global-nav{gap:1px 12px;padding-bottom:3px;justify-content:flex-start}#je-top .jt-global-nav>a,#je-top .jt-global-service>a{font-size:12px;padding:8px 2px}#je-top .jt-global-wa{margin-left:0;padding:7px 9px!important}#je-top .jt-global-brand small{font-size:8px}}@media(max-width:360px){#je-top .jt-global-brand small{display:none}#je-top .jt-global-brand{gap:5px;font-size:16px}#je-top .jt-global-nav{gap:1px 7px}}</style>
+
 </head>
 
 <body data-greeting="off">
-<div role="banner" id="je-top">
-    <div class="je-strip"><div class="je-bound">
-        <span>Johor Bahru, Malaysia</span><a href="tel:+60177611050">+60 17-761 1050</a><a href="mailto:shan@jireh-tech.my">shan@jireh-tech.my</a>
-    </div></div>
-    <div class="je-bound je-nav"><a class="je-brand" href="./" aria-label="Jireh-Tech home"><span class="je-mark"><img src="Logo.jpeg" width="64" alt=""></span><span>Jireh<span>-Tech</span><small>Shan Jireh Enterprise</small></span></a>
-        <button type="button" aria-controls="je-menu" aria-expanded="false" hidden><span aria-hidden="true">☰</span> Menu</button>
-        <nav id="je-menu" aria-label="Main navigation"><a href="./">Home</a>
-<a href="Services.html">Services</a>
-<a href="Packages.html">Packages</a>
-<a href="Portfolio.html">Portfolio</a>
-<a href="About.html">About</a>
-<a href="Contact.html">Contact</a>
-            <a class="je-chat" href="https://wa.me/60177611050?text=Hi%20Jireh-Tech%2C%20I%20would%20like%20to%20discuss%20">WhatsApp ↗</a>
-        </nav>
-    </div>
-</div>
-<script>
-(() => {
-    const toggle = document.querySelector('.je-nav button');
-    const menu = document.getElementById('je-menu');
-    function show(open) {
-        toggle.setAttribute('aria-expanded', String(open));
-        menu.classList.toggle('je-open',open);
-        toggle.querySelector('span').textContent = open ? '×' : '☰';
-    }
-    toggle.hidden = false;
-    toggle.addEventListener('click',()=>show(!menu.classList.contains('je-open')));
-    document.addEventListener('click',e=>{if(!toggle.contains(e.target))show(false)});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape' && menu.classList.contains('je-open')){show(false);toggle.focus()}});
-    document.addEventListener('focusin',e=>{if(!e.target.closest('.je-nav'))show(false)});
-})();
-</script>
+<header id="je-top" class="jt-global"><div class="jt-global-width jt-global-top"><a class="jt-global-brand" href="/" aria-label="Jireh-Tech"><img src="/Logo.jpeg" alt="" width="42" height="42"><span>Jireh<b>-Tech</b><small>Shan Jireh Enterprise</small></span></a><div class="jt-global-lang" role="group" aria-label="Language"><a href="/thanks.html" lang="en-MY" hreflang="en-MY" aria-label="English" aria-current="true">EN</a><a href="/ms/thanks.html" lang="ms-MY" hreflang="ms-MY" aria-label="Bahasa Melayu">BM</a><a href="/zh/thanks.html" lang="zh-Hans-MY" hreflang="zh-Hans-MY" aria-label="简体中文">中文</a></div></div><nav class="jt-global-width jt-global-nav" aria-label="Main navigation"><a href="/">Home</a><div class="jt-global-service"><a href="/Services.html">Services</a><details><summary aria-label="Show services menu">▾</summary><div class="jt-global-subnav"><a href="/Services.html">Services</a><a href="/managed-it-services.html">Managed IT support</a><a href="/server-maintenance.html">Server maintenance</a><a href="/server-support-packages.html">Server pricing</a><a href="/network-installation.html">Office networking</a><a href="/office-wifi-installation.html">Office Wi-Fi</a><a href="/microsoft-365-support.html">Microsoft 365</a><a href="/fortigate-support.html">FortiGate support</a><a href="/sophos-support.html">Sophos support</a><a href="/azure-cloud-migration.html">Azure &amp; cloud migration</a><a href="/acronis-cloud-backup.html">Backup &amp; recovery</a><a href="/cctv-johor-bahru.html">CCTV &amp; alarms</a></div></details></div><a href="/Packages.html">Packages</a><a href="/Portfolio.html">Portfolio</a><a href="/About.html">About</a><a href="/Contact.html">Contact</a><a class="jt-global-wa" href="https://wa.me/60177611050">WhatsApp</a></nav></header>
 
     
 
