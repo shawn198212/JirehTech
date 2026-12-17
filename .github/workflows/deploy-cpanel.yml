@@ -148,6 +148,7 @@ jobs:
               target.parent.mkdir(parents=True, exist_ok=True)
               shutil.copy2(file, target)
           shutil.copy2(root / "sitemap.xml", out / "sitemap.xml")
+          shutil.copy2(root / "on-site-johor-it-support.webp", out / "on-site-johor-it-support.webp")
           PY
 
       - name: Upload website using FTPS
