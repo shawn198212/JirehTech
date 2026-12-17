@@ -133,3 +133,25 @@ body .thank-you-section{height:auto;min-height:58vh;color:#12345a}
 #je-base .jf-actions{flex-direction:column;align-items:stretch}
 #je-base .jf-directory{font-size:.81rem}
 }
+
+/* Compact shared navigation and company footer on every English page. */
+/* The legacy hero-slider styles must not size the sticky navigation. */
+#je-top.jt-global{height:auto;min-height:0;width:100%;margin:0;overflow:visible;border:0;border-radius:0;transition:none}
+#je-top.jt-global:hover{backdrop-filter:none}
+/* Keep the full footer directory, but remove excessive vertical spacing. */
+#je-base .jf-banner .je-bound{padding:15px 0;gap:16px}
+#je-base .jf-directory{padding:20px 0 18px;gap:clamp(16px,2.5vw,34px)}
+#je-base h2{margin-bottom:7px}
+#je-base .jf-directory a{padding:4px 0}
+#je-base .je-legal{padding:7px 0}
+#je-base #scrollToTop{padding:7px 0}
+@media(max-width:850px){
+  #je-base .jf-directory{gap:16px 18px}
+  #je-base .jf-directory a{padding:8px 0}
+}
+@media(max-width:700px){
+  #je-base .jf-banner .je-bound{padding:16px 0;gap:12px}
+  #je-base .jf-directory{padding:16px 0;gap:14px 12px}
+  #je-base .jf-services{padding-block:12px}
+  #je-base .jf-actions a{min-height:44px}
+}
