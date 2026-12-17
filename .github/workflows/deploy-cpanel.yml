@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HOME_ONLY: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Publish homepage only') }}
+      PUBLIC_CONTENT_ONLY: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Publish public service packages') }}
 
     steps:
       - name: Check out repository
@@ -34,7 +35,7 @@ jobs:
           python3 ../../.github/scripts/test_portal.py
 
       - name: Create quotation database and private configuration
-        if: env.HOME_ONLY != 'true'
+        if: env.HOME_ONLY != 'true' && env.PUBLIC_CONTENT_ONLY != 'true'
         continue-on-error: true
         env:
           CPANEL_API_HOST: ${{ secrets.CPANEL_API_HOST || secrets.PANEL_API_HOST }}
@@ -131,6 +132,24 @@ jobs:
           cp website_client/website_client/{owner-lib.php,owner-save.php,home-content.php,quotation.php,quotation.js,quotation-api.php} homepage/
           cp website_client/website_client/{jt-site.css,jb-waterfront.webp,jt-art-0.webp,jt-art-1.webp,sitemap.xml,Portfolio.html,Contact.html,thanks.html,Packages.html,index.html,About.html,Services.html,style.css,business-it.css,it-support-johor-bahru.html,cctv-johor-bahru.html} homepage/
 
+      - name: Stage public HTML and sitemap only
+        if: env.PUBLIC_CONTENT_ONLY == 'true'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          root = Path("website_client/website_client")
+          out = Path("public-content")
+          for file in root.rglob("*.html"):
+              rel = file.relative_to(root)
+              if any(part.startswith(".") or part in {"personal", "private-data"} for part in rel.parts):
+                  continue
+              target = out / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(file, target)
+          shutil.copy2(root / "sitemap.xml", out / "sitemap.xml")
+          PY
+
       - name: Upload website using FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
@@ -139,8 +158,8 @@ jobs:
           password: ${{ secrets.CPANEL_FTP_PASSWORD }}
           protocol: ftps
           port: 21
-          local-dir: ${{ env.HOME_ONLY == 'true' && './homepage/' || './website_client/website_client/' }}
-          state-name: ${{ env.HOME_ONLY == 'true' && '.homepage-sync-state.json' || '.ftp-deploy-sync-state.json' }}
+          local-dir: ${{ env.PUBLIC_CONTENT_ONLY == 'true' && './public-content/' || env.HOME_ONLY == 'true' && './homepage/' || './website_client/website_client/' }}
+          state-name: ${{ env.PUBLIC_CONTENT_ONLY == 'true' && '.public-content-sync-state.json' || env.HOME_ONLY == 'true' && '.homepage-sync-state.json' || '.ftp-deploy-sync-state.json' }}
           server-dir: ${{ vars.CPANEL_SERVER_DIR }}
           exclude: |
             **/.git*
@@ -150,7 +169,7 @@ jobs:
             **/README.md
 
       - name: Remove obsolete website files
-        if: env.HOME_ONLY != 'true'
+        if: env.HOME_ONLY != 'true' && env.PUBLIC_CONTENT_ONLY != 'true'
         env:
           CPANEL_FTP_SERVER: ${{ secrets.CPANEL_FTP_SERVER }}
           CPANEL_FTP_USERNAME: ${{ secrets.CPANEL_FTP_USERNAME }}
