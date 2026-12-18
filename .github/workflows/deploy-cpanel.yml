@@ -149,6 +149,7 @@ jobs:
               shutil.copy2(file, target)
           shutil.copy2(root / "sitemap.xml", out / "sitemap.xml")
           shutil.copy2(root / "on-site-johor-it-support.webp", out / "on-site-johor-it-support.webp")
+          shutil.copy2(root / "on-site-firewall-network-rack.webp", out / "on-site-firewall-network-rack.webp")
           PY
 
       - name: Upload website using FTPS
