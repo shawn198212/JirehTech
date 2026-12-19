@@ -1,0 +1,28 @@
+/* Jireh-Tech cybersecurity package cards; isolated from existing site styles. */
+.jt-cyber{background:#eef5ff;color:#142e4d;padding:clamp(28px,5vw,58px) 0;font:400 15px/1.6 Arial,sans-serif;scroll-margin-top:170px;text-align:left}
+.jt-cyber *{box-sizing:border-box}
+.jt-cyber-inner{width:min(92%,1160px);margin:auto}
+.jt-cyber h2{color:#102c50;font-size:clamp(25px,3vw,36px);line-height:1.2;margin:0 0 10px}
+.jt-cyber h3{color:#123b6c;font-size:19px;line-height:1.25;margin:0 0 8px}
+.jt-cyber p{margin:0 0 12px;color:#304a68}
+.jt-cyber-intro{max-width:760px}
+.jt-cyber-feature{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;margin-bottom:20px}
+.jt-cyber-visual{position:relative;overflow:hidden;min-height:190px;background:#082647;border-radius:18px;color:white;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;isolation:isolate}
+.jt-cyber-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.36;z-index:-2}
+.jt-cyber-visual.is-forti img{object-fit:contain;object-position:center 30%;opacity:.68;background:#fff}
+.jt-cyber-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061e3be8 15%,transparent 80%);z-index:-1}
+.jt-cyber-scan{height:2px;position:absolute;left:0;right:0;top:12%;background:#81f6dc;box-shadow:0 0 18px 5px #56cfe7aa;animation:jtCyberScan 4s ease-in-out 1 both}
+@keyframes jtCyberScan{0%{transform:translateY(0);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translateY(115px);opacity:0}}
+.jt-cyber-visual strong{font-size:21px;line-height:1.25;color:white}
+.jt-cyber-visual span{display:inline-block;background:#003d64d9;border:1px solid #66d5eb88;border-radius:6px;padding:3px 8px;margin:6px 5px 0 0;color:#dcfbff;font-size:12px}
+.jt-cyber-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:14px}
+.jt-cyber-card{background:#fff;border:1px solid #cadcf0;box-shadow:0 5px 18px #244b7710;border-radius:13px;padding:19px;display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:170px}
+.jt-cyber-card ul{list-style:disc;padding:0 0 0 19px;margin:0 0 13px;color:#304a68}
+.jt-cyber-card strong{display:block;color:#075686;font-size:17px;margin-bottom:8px}
+.jt-cyber-card a,.jt-cyber-link{display:inline-block;background:#125fbe;color:#fff!important;text-decoration:none!important;font-weight:700;border-radius:7px;padding:9px 14px;margin-top:auto;line-height:1.35}
+.jt-cyber-card a:hover,.jt-cyber-link:hover{background:#074993}
+.jt-cyber a:focus-visible{outline:3px solid #e79a12;outline-offset:3px}
+.jt-cyber-note{font-size:13px;margin:14px 0 0!important}
+@media(max-width:720px){.jt-cyber-feature{grid-template-columns:1fr}.jt-cyber-visual{min-height:160px}.jt-cyber{scroll-margin-top:150px}}
+@media(prefers-reduced-motion:reduce){.jt-cyber-scan{animation:none;display:none}}
+.jt-cyber-card .jt-cyber-visual{width:100%;min-height:155px;margin-bottom:14px}
